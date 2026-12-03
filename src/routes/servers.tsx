@@ -22,9 +22,9 @@ const PAGE_SIZE = 10;
 
 export const Route = createFileRoute("/servers")({
   head: () => ({ meta: [
-    { title: "Servers — STONE Miner" },
-    { name: "description", content: "STONE mining servers from 1 TON. Buy a server as an alternative to withdrawal referrals." },
-    { property: "og:title", content: "Servers — STONE Miner" },
+    { title: "Servers — LUMI Miner" },
+    { name: "description", content: "LUMI mining servers from 1 TON. Buy a server as an alternative to withdrawal referrals." },
+    { property: "og:title", content: "Servers — LUMI Miner" },
     { property: "og:description", content: "Choose your mining server and pay from your connected TON wallet." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },

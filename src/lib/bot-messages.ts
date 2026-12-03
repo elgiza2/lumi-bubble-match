@@ -46,7 +46,7 @@ export const buildStartMessage = (firstName: string, referrerId: number | null, 
   const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
 
   const lines = [
-    `Welcome to STONE Miner${name}!`,
+    `Welcome to LUMI Miner${name}!`,
     "",
     `Your $${WELCOME_USD} welcome gift in ${COIN_SYMBOL} is credited automatically when you open the app.`,
     "",
@@ -79,17 +79,17 @@ export const buildStartMessage = (firstName: string, referrerId: number | null, 
 
 /** Shown when someone writes anything other than /start. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
-  text: `Send <b>/start</b> to open STONE Miner, or tap the button below.`,
+  text: `Send <b>/start</b> to open LUMI Miner, or tap the button below.`,
   keyboard: [[{ text: "Open the app", style: "success", web_app: { url: MINI_APP_URL } }]],
 });
 
 export const channelPosts = [
   {
     photo: new URL(welcomeAsset.url, MINI_APP_URL).href,
-    caption: `<b>💎 Welcome to STONE!\n\nYour $${WELCOME_USD} welcome gift in STON is added automatically when you open the app.\n\nMining and rewards are credited in STON at live STON.fi prices.\n\nOpen the bot: ${BOT_URL}\nCommunity: ${COMMUNITY_URL}\n\nIn-app rewards only for now; on-chain withdrawals are not enabled yet.</b>`,
+    caption: `<b>💎 Welcome to LUMI!\n\nYour $${WELCOME_USD} welcome gift in LUMI is added automatically when you open the app.\n\nMining and rewards are credited in LUMI at live STON.fi prices.\n\nOpen the bot: ${BOT_URL}\nCommunity: ${COMMUNITY_URL}\n\nIn-app rewards only for now; on-chain withdrawals are not enabled yet.</b>`,
   },
   {
     photo: new URL(rewardsAsset.url, MINI_APP_URL).href,
-    caption: `<b>🚀 Grow your STON balance\n\n✔️ Complete a task: $${TASK_USD} in STON\n🤝 Invite a friend: $${REFERRAL_USD} in STON\n\nCommunity task: ${COMMUNITY_URL}\n\nOpen the bot to get your personal invite link.\n${BOT_URL}\n\nRewards use live prices. Task verification and on-chain payouts are not enabled yet.</b>`,
+    caption: `<b>🚀 Grow your LUMI balance\n\n✔️ Complete a task: $${TASK_USD} in LUMI\n🤝 Invite a friend: $${REFERRAL_USD} in LUMI\n\nCommunity task: ${COMMUNITY_URL}\n\nOpen the bot to get your personal invite link.\n${BOT_URL}\n\nRewards use live prices. Task verification and on-chain payouts are not enabled yet.</b>`,
   },
 ];

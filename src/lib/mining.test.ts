@@ -26,8 +26,8 @@ import { PAYMENT_ADDRESS, serverPurchaseTx } from "./payments";
 const ready = { balance: 1, feePaid: true, referrals: 3, adsWatched: 500 };
 
 describe("withdrawal rules", () => {
-  it("uses STON as the coin symbol and retains withdrawal rules", () => {
-    expect(COIN_SYMBOL).toBe("STON");
+  it("uses LUMI as the coin symbol and retains withdrawal rules", () => {
+    expect(COIN_SYMBOL).toBe("LUMI");
     expect(MIN_WITHDRAWAL).toBe(0);
     expect(WITHDRAWAL_FEE).toBe(0.3);
     expect(WITHDRAWAL_REFERRALS).toBe(3);
@@ -52,7 +52,7 @@ describe("withdrawal rules", () => {
     expect(checkWithdrawal({ balance: 1, feePaid: false, referrals: 0, purchasedServer: true }).nextStep).toBe("fee");
   });
 
-  it.each(["STON", "GRAM"])("allows any positive %s amount after conditions", () => {
+  it.each(["LUMI", "GRAM"])("allows any positive %s amount after conditions", () => {
     expect(checkWithdrawal({ ...ready, balance: 0.000000001 }).allowed).toBe(true);
     expect(checkWithdrawal({ ...ready, balance: 0.99 }).allowed).toBe(true);
     expect(checkWithdrawal({ ...ready, balance: 0 }).allowed).toBe(false);
@@ -72,10 +72,10 @@ describe("purchased servers", () => {
   it("starts at 1 TON and offers 90 server levels", () => {
     expect(SERVERS).toHaveLength(90);
     expect(SERVERS[0]?.priceTon).toBe(1);
-    expect(SERVERS[0]?.name).toBe("STONE Rig 01");
+    expect(SERVERS[0]?.name).toBe("LUMI Rig 01");
     expect(SERVERS[1]?.priceTon).toBe(2);
   });
-  it("adds 0.5 STON per TON per two-hour session", () => {
+  it("adds 0.5 LUMI per TON per two-hour session", () => {
     const first = recordServerPurchase(initialMiningState(0), { serverId: "server-1", boc: "wallet-result-1", submittedAt: 0 });
     expect(serverSessionReward(first)).toBe(0.5);
     expect(nextSessionReward(first, 0)).toBe(1);

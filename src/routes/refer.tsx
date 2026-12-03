@@ -16,10 +16,10 @@ import { haptic, openTelegramLink } from "@/lib/telegram";
 export const Route = createFileRoute("/refer")({
   head: () => ({
     meta: [
-      { title: "Invite friends — STONE Miner" },
-      { name: "description", content: "Share your STONE Miner invite link and view referral rewards." },
-      { property: "og:title", content: "Invite friends — STONE Miner" },
-      { property: "og:description", content: "Share your STONE Miner invite link and view referral rewards." },
+      { title: "Invite friends — LUMI Miner" },
+      { name: "description", content: "Share your LUMI Miner invite link and view referral rewards." },
+      { property: "og:title", content: "Invite friends — LUMI Miner" },
+      { property: "og:description", content: "Share your LUMI Miner invite link and view referral rewards." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

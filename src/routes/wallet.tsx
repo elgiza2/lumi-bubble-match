@@ -25,10 +25,10 @@ import { haptic } from "@/lib/telegram";
 export const Route = createFileRoute("/wallet")({
   head: () => ({
     meta: [
-      { title: "Wallet — STONE Miner" },
-      { name: "description", content: "Convert STON to GRAM at live prices and withdraw to your TON wallet." },
-      { property: "og:title", content: "Wallet — STONE Miner" },
-      { property: "og:description", content: "Convert STON to GRAM at live prices and withdraw to your TON wallet." },
+      { title: "Wallet — LUMI Miner" },
+      { name: "description", content: "Convert LUMI to GRAM at live prices and withdraw to your TON wallet." },
+      { property: "og:title", content: "Wallet — LUMI Miner" },
+      { property: "og:description", content: "Convert LUMI to GRAM at live prices and withdraw to your TON wallet." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -44,7 +44,7 @@ function WalletPage() {
   const [tonConnectUI] = useTonConnectUI();
   const address = useTonAddress();
   const [sheet, setSheet] = useState<"convert" | "withdraw" | null>(null);
-  const [withdrawAsset, setWithdrawAsset] = useState<"STON" | "GRAM">("GRAM");
+  const [withdrawAsset, setWithdrawAsset] = useState<"LUMI" | "GRAM">("GRAM");
   const resumeWithdrawal = useRef(false);
   const [walletModalOpen, setWalletModalOpen] = useState(false);
   useEffect(() => tonConnectUI.onModalStateChange((modal) => {
@@ -76,7 +76,7 @@ function WalletPage() {
       <section className="stone-home-console p-5 sm:p-6" data-enter>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">STONE Vault</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">LUMI Vault</p>
             <h1 className="mt-1 font-display text-3xl font-bold">Wallet</h1>
           </div>
           <img src={rewardImages.wallet.url} alt="" className="h-14 w-14 shrink-0 object-contain" />
@@ -345,11 +345,11 @@ function WithdrawSheet({
 }: {
   open: boolean;
   onClose: () => void;
-  asset: "STON" | "GRAM";
+  asset: "LUMI" | "GRAM";
   amount: number;
   gramBalance: number;
   stonBalance: number;
-  onAssetChange: (asset: "STON" | "GRAM") => void;
+  onAssetChange: (asset: "LUMI" | "GRAM") => void;
   feePaid: boolean;
   referrals: number;
   adsWatched: number;
@@ -381,7 +381,7 @@ function WithdrawSheet({
       <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-border bg-background/80 p-1.5" role="group" aria-label="Withdrawal currency">
         {([
           { id: "GRAM" as const, balance: gramBalance.toFixed(3) },
-          { id: "STON" as const, balance: stonBalance.toFixed(2) },
+          { id: "LUMI" as const, balance: stonBalance.toFixed(2) },
         ]).map((item) => {
           const active = item.id === asset;
           return (

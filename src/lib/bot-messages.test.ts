@@ -11,9 +11,9 @@ import {
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 
 describe("start message", () => {
-  it("names the welcome gift, the task reward and the referral reward in STON", () => {
+  it("names the welcome gift, the task reward and the referral reward in LUMI", () => {
     const { text } = buildStartMessage("Omar", null);
-    expect(text).toContain("STONE Miner");
+    expect(text).toContain("LUMI Miner");
     expect(text).toContain(COIN_SYMBOL);
     expect(text).toContain(`$${WELCOME_USD} welcome gift`);
     expect(text).toContain(`$${TASK_USD} each`);
@@ -29,7 +29,7 @@ describe("start message", () => {
 
   it("greets the user by name and escapes markup", () => {
     expect(buildStartMessage("<b>Omar</b>", null).text).toContain("&lt;b&gt;Omar&lt;/b&gt;");
-    expect(buildStartMessage("   ", null).text).not.toContain("STONE Miner,");
+    expect(buildStartMessage("   ", null).text).not.toContain("LUMI Miner,");
   });
 
   it("mentions the inviter only when the start payload carries one", () => {

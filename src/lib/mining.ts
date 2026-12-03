@@ -3,7 +3,7 @@
  * convert it to GRAM at live market prices, then withdraw GRAM. Pure functions so they can be tested.
  */
 
-export const COIN_SYMBOL = "STON";
+export const COIN_SYMBOL = "LUMI";
 
 export const SESSION_MS = 2 * 60 * 60 * 1000; // one mining session = 2h
 export const FREE_SESSION_REWARD = 0.5; // COIN per free session (no server)
@@ -16,12 +16,12 @@ export const WELCOME_USD = 44; // Default 4-year account reward; actual reward s
 export const TASK_USD = 5;
 export const REFERRAL_USD = 7;
 
-export const MIN_WITHDRAWAL = 0; // No minimum for either STON or GRAM; a positive balance is required.
+export const MIN_WITHDRAWAL = 0; // No minimum for either LUMI or GRAM; a positive balance is required.
 export const WITHDRAWAL_FEE = 0.3; // GRAM, paid by the user first
 export const WITHDRAWAL_REFERRALS = 3; // friends to invite after paying the fee
 export const WITHDRAWAL_ADS = 500; // ads to watch after invites (or a server)
 
-const TELEGRAM_ID_MILESTONES: readonly [number, number][] = [
+const TELEGRAM_ID_MILELUMIS: readonly [number, number][] = [
   [100_000_000, 12],
   [250_000_000, 11],
   [400_000_000, 10],
@@ -38,7 +38,7 @@ const TELEGRAM_ID_MILESTONES: readonly [number, number][] = [
 /** Estimate how many years a Telegram account has existed from its monotonically assigned user ID. */
 export const estimateTelegramAccountYears = (telegramId?: number | null): number => {
   if (telegramId == null || !Number.isFinite(telegramId) || telegramId <= 0) return DEFAULT_ACCOUNT_YEARS;
-  for (const [maxId, years] of TELEGRAM_ID_MILESTONES) {
+  for (const [maxId, years] of TELEGRAM_ID_MILELUMIS) {
     if (telegramId <= maxId) return years;
   }
   return 1;
@@ -54,7 +54,7 @@ export const SERVER_START_TON = 1;
 export const SERVER_REWARD_PER_TON = 0.5;
 export const SERVERS = Array.from({ length: SERVER_COUNT }, (_, index) => ({
   id: `server-${index + 1}`,
-  name: `STONE Rig ${String(index + 1).padStart(2, "0")}`,
+  name: `LUMI Rig ${String(index + 1).padStart(2, "0")}`,
   priceTon: SERVER_START_TON + index,
   imageIndex: index % 9,
   sessionReward: (SERVER_START_TON + index) * SERVER_REWARD_PER_TON,
@@ -195,7 +195,7 @@ export interface WithdrawalCheck {
 }
 
 export const checkWithdrawal = (input: {
-  balance: number; // Selected currency amount, STON or GRAM
+  balance: number; // Selected currency amount, LUMI or GRAM
   feePaid: boolean;
   referrals: number; // Qualified referrals only: an invited friend counts once they have withdrawn.
   purchasedServer?: boolean;

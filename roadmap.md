@@ -32,3 +32,6 @@
 - [x] Fix page hydration mismatch / reload flicker on entry
 - [x] Calculate welcome reward in USD (> $20) from Telegram account age and show first-entry welcome screen
 - [x] Move the invite/share withdrawal step before the ads step
+- [x] Rename app to Lumi and coin to LUMI, set new payout address
+- [x] Full iOS-style clean redesign with animated background
+- [x] Add two clean mini games

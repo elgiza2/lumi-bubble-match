@@ -9,7 +9,7 @@ export interface GramTask {
 export const TASKS: GramTask[] = [
   {
     id: "join-community",
-    title: "Join STONE community",
+    title: "Join LUMI community",
     handle: "@stonerno",
     url: "https://t.me/stonerno",
     kind: "channel",

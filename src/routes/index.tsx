@@ -13,10 +13,10 @@ import { haptic } from "@/lib/telegram";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "STONE — Your mining overview" },
-    { name: "description", content: "Your STONE mining overview. Collect your welcome gift, mine STON, explore servers and manage your TON wallet." },
-    { property: "og:title", content: "STONE — Your mining overview" },
-    { property: "og:description", content: "Mine STON, collect rewards and manage your wallet at live market prices." },
+    { title: "LUMI — Your mining overview" },
+    { name: "description", content: "Your LUMI mining overview. Collect your welcome gift, mine LUMI, explore servers and manage your TON wallet." },
+    { property: "og:title", content: "LUMI — Your mining overview" },
+    { property: "og:description", content: "Mine LUMI, collect rewards and manage your wallet at live market prices." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(pricesQuery),
