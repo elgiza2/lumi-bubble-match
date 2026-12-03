@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Credit the welcome reward through the shared mining hook after hydration and live-price availability; the pure idempotent economy function prevents duplicate credits across pages.
+- Keep generated STONE imagery in asset pointers and reuse the shared mint mark across navigation and balances so branding stays consistent.
+- Use shared reward-image pointers for game artwork across the five screens; global semantic tokens control the reference-inspired theme.

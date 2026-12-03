@@ -1,0 +1,34 @@
+# Roadmap
+
+- [x] Import `elgiza2/repo-awaiting-cues` and rebrand app to STONE and currency to STON
+- [x] Update community link to `https://t.me/stonerno` and save new Telegram bot token (`@Noveaibot`)
+- [x] Update Monetag ad SDK to zone `12137490` (`show_12137490`)
+- [x] Run unit tests and verify build logs
+- [x] Register Telegram webhook on the new bot and verify live preview
+- [x] Commit all changes
+- [x] Redesign all 5 pages with Obsidian Stone & Molten Gold aesthetic
+- [x] Replace Play Talon with Mikasa & Nors tasks in English and keep all app UI in English
+- [x] Update welcome gift to $72 and verification/withdrawal fee to 0.3 GRAM
+- [x] Run unit tests, check build, verify all 5 screens visually, and commit
+- [x] Automatically credit the $72 welcome balance once at live prices
+- [x] Replace STONE imagery and shared icons
+- [x] Raise task and referral rewards to $5 and $7
+- [ ] Confirm /start delivery to a real Telegram chat — registration and message tests passed; waiting for user delivery confirmation
+- [x] Run tests and verify the updated app
+- [x] Set each task reward to $5 and each qualified referral reward to $7
+- [x] Update /start message with new image and automatic welcome credit
+- [x] Redesign every app page to match the uploaded reference
+- [x] Update /start app link and request publication of the completed changes
+- [x] Remove emoji from the /start message and its buttons
+- [x] Update the /start message image to the new purple and pink artwork
+- [x] Fix the wallet connection problem reported from the TON Keeper screenshot
+- [x] Point the wallet manifest at the published site (preview hosts answer 401/403 to wallets)
+- [x] Remove the requested withdrawal-terms and disclaimer text from /start and the servers page
+- [x] Create dedicated STONE database tables (stone_players, stone_verified_withdrawals, stone_referral_rewards) and switch server functions to them
+- [x] Remove dots from bottom navigation and redesign all 5 pages + withdrawal box with a brand-new UI
+- [x] Generate a clean landscape iOS 27.5 style image for the /start bot message and update bot-messages.ts
+- [x] Hide the Step 1 / Step 2 / Step 3 progress bar from the withdrawal box
+- [x] Add smooth page transition animation and sliding bottom-nav indicator animation
+- [x] Fix page hydration mismatch / reload flicker on entry
+- [x] Calculate welcome reward in USD (> $20) from Telegram account age and show first-entry welcome screen
+- [x] Move the invite/share withdrawal step before the ads step
