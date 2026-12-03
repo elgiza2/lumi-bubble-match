@@ -14,13 +14,230 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      lumi_game_runs: {
+        Row: {
+          finished_at: string | null
+          game: string
+          id: string
+          player_id: number
+          score: number | null
+          seed: number
+          started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          finished_at?: string | null
+          game: string
+          id?: string
+          player_id: number
+          score?: number | null
+          seed?: number
+          started_at?: string
+        }
+        Update: {
+          finished_at?: string | null
+          game?: string
+          id?: string
+          player_id?: number
+          score?: number | null
+          seed?: number
+          started_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumi_game_runs_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lumi_payments: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          player_id: number
+          reference: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          player_id: number
+          reference: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          player_id?: number
+          reference?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumi_payments_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lumi_players: {
+        Row: {
+          created_at: string
+          first_name: string
+          id: number
+          referrer_id: number | null
+          state: NonNullable<Json>
+          subscribed: boolean
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          first_name?: string
+          id: number
+          referrer_id?: number | null
+          state?: NonNullable<Json>
+          subscribed?: boolean
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          first_name?: string
+          id?: number
+          referrer_id?: number | null
+          state?: NonNullable<Json>
+          subscribed?: boolean
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumi_players_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lumi_post_deliveries: {
+        Row: {
+          chat_id: number
+          created_at: string
+          day: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          chat_id: number
+          created_at?: string
+          day: string
+          status?: string
+        }
+        Update: {
+          chat_id?: number
+          created_at?: string
+          day?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      lumi_tasks: {
+        Row: {
+          created_at: string
+          handle: string
+          id: string
+          kind: string
+          title: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          handle?: string
+          id: string
+          kind: string
+          title: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          handle?: string
+          id?: string
+          kind?: string
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      lumi_telegram_roles: {
+        Row: {
+          role: string
+          user_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          role: string
+          user_id: number
+        }
+        Update: {
+          role?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumi_telegram_roles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          role: string
+          user_id: string
+        }
+        Update: {
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      lumi_finish_game: {
+        Args: {
+          p_id: number
+          p_run: string
+          p_score: number
+          p_state: Json
+          p_version: number
+        }
+        Returns: boolean
+      }
+      lumi_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      lumi_save_state: {
+        Args: { p_id: number; p_state: Json; p_version: number }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

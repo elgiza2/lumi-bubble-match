@@ -50,7 +50,8 @@ export const dailyPosts = [
 ];
 
 export const postForDay = (date: Date) => {
-  const post = dailyPosts[date.getUTCDay() % dailyPosts.length] ?? dailyPosts[0]!;
+  const post = dailyPosts[date.getUTCDay() % dailyPosts.length] ?? dailyPosts[0];
+  if (!post) throw new Error("Daily post is missing.");
   return {
     photo: new URL(post.image, MINI_APP_URL).href,
     caption: `<b>${post.title}</b>\n\n${post.body}`,

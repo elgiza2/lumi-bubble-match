@@ -134,8 +134,8 @@ function WalletPage() {
         address={address}
         onConnect={connectForWithdrawal}
         onPayFee={async () => {
-          await tonConnectUI.sendTransaction(withdrawalFeeTx());
-          markFeePaid();
+          const result = await tonConnectUI.sendTransaction(withdrawalFeeTx());
+          markFeePaid(result.boc);
         }}
       />
     </AppScreen>

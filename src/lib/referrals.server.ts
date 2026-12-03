@@ -1,20 +1,10 @@
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { referralSummarySchema } from "./referrals";
-
-/** Called only after a signed Mini App launch or an authenticated private bot update. */
-export async function registerTelegramPlayer(id: number, name: string, referrer: number | null) {
-  const { error } = await supabaseAdmin.rpc("stone_register", { p_id: id, p_first: name, ...(referrer !== null ? { p_referrer: referrer } : {}) });
-  if (error) {
-    console.error("Referral registration failed", error.code);
-    throw new Error("Could not save your Telegram account. Please try again.");
-  }
-}
-
-export async function readReferralSummary(id: number, coinPrice: number | null) {
-  const { data, error } = await supabaseAdmin.rpc("stone_referral_summary", { p_id: id, ...(coinPrice ? { p_coin_price: coinPrice } : {}) });
-  if (error) {
-    console.error("Referral summary failed", error.code);
-    throw new Error("Could not load your invites. Please try again.");
-  }
-  return referralSummarySchema.parse(data);
+import { supabaseAdmin } from '@/integrations/supabase/client.server';
+import { registerPlayer } from './lumi-identity.server';
+export const registerTelegramPlayer = registerPlayer;
+export async function readReferralSummary(id:number,_coinPrice:number|null) {
+  const { data,error,count }=await supabaseAdmin.from('lumi_players').select('first_name,created_at,state',{ count:'exact' }).eq('referrer_id',id).order('created_at',{ ascending:false }).limit(100);
+  if(error) throw new Error('Could not load your invites.');
+  // Only settled withdrawals qualify; no client-side flag can qualify a referral.
+  const friends=(data ?? []).map(row => ({ name:row.first_name,joinedAt:row.created_at,qualified:false }));
+  return { userId:id,total:count ?? 0,qualified:0,pending:count ?? 0,earnedCoins:0,awaitingPriceUsd:0,friends };
 }

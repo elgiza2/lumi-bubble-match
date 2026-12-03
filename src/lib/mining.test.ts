@@ -20,6 +20,8 @@ import {
   recordServerPurchase,
   nextSessionReward,
   serverSessionReward,
+  creditGameScore,
+  gameRewardFor,
 } from "./mining";
 import { PAYMENT_ADDRESS, serverPurchaseTx } from "./payments";
 
@@ -69,22 +71,22 @@ describe("ads condition", () => {
 });
 
 describe("purchased servers", () => {
-  it("starts at 1 TON and offers 90 server levels", () => {
-    expect(SERVERS).toHaveLength(90);
+  it("offers exactly nine NFTs starting at 1 TON", () => {
+    expect(SERVERS).toHaveLength(9);
     expect(SERVERS[0]?.priceTon).toBe(1);
-    expect(SERVERS[0]?.name).toBe("LUMI Rig 01");
-    expect(SERVERS[1]?.priceTon).toBe(2);
+    expect(SERVERS[0]?.name).toBe("Royal Pengu");
+    expect(SERVERS[1]?.priceTon).toBe(3);
   });
   it("adds 0.5 LUMI per TON per two-hour session", () => {
     const first = recordServerPurchase(initialMiningState(0), { serverId: "server-1", boc: "wallet-result-1", submittedAt: 0 });
     expect(serverSessionReward(first)).toBe(0.5);
     expect(nextSessionReward(first, 0)).toBe(1);
     const second = recordServerPurchase(initialMiningState(0), { serverId: "server-2", boc: "wallet-result-2", submittedAt: 0 });
-    expect(serverSessionReward(second)).toBe(1);
+    expect(serverSessionReward(second)).toBe(1.5);
   });
   it("sends exactly 1 TON to the payment address for the first server", () => {
     expect(serverPurchaseTx("server-1").messages).toEqual([{ address: PAYMENT_ADDRESS, amount: "1000000000" }]);
-    expect(serverPurchaseTx("server-2").messages[0]?.amount).toBe("2000000000");
+    expect(serverPurchaseTx("server-2").messages[0]?.amount).toBe("3000000000");
     expect(() => serverPurchaseTx("unknown")).toThrow();
   });
   it("does not record cancelled or duplicated purchases", () => {
@@ -140,3 +142,9 @@ describe("conversion to GRAM", () => {
     expect(s.gram).toBe(5);
   });
 });
+ describe("game rewards", () => {
+ it("credits game coins to the balance", () => { const next=creditGameScore(initialMiningState(0),"flight",20,0); expect(next.coins).toBe(1); expect(next.gamesEarnedToday).toBe(1); });
+ it("caps game rewards at five per UTC day", () => { const next=creditGameScore(initialMiningState(0),"g2048",10000,0); expect(next.coins).toBe(5); expect(creditGameScore(next,"flight",10,0).coins).toBe(5); expect(creditGameScore(next,"flight",10,86400000).coins).toBe(5.5); });
+ it("rejects invalid scores", () => { expect(gameRewardFor("flight",NaN)).toBe(0); expect(gameRewardFor("g2048",-1)).toBe(0); });
+ it("retains the exact receiving address", () => { expect(PAYMENT_ADDRESS).toBe("UQCaWjsGzw2hgiU4zP9VrLjcXgKTwN_DKvpV9lyQZoxoN_9C"); });
+ });

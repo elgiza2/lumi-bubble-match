@@ -1,116 +1,38 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Pencil, Plus, Trash2, X } from "lucide-react";
-import { useState } from "react";
-import { AppScreen } from "@/components/gram/AppScreen";
-import { Button } from "@/components/ui/button";
-import { useMining } from "@/hooks/use-mining";
-import { useTasks } from "@/hooks/use-tasks";
-import type { GramTask } from "@/lib/tasks";
-
-export const Route = createFileRoute("/101")({
-  head: () => ({
-    meta: [
-      { title: "Admin — Lumi" },
-      { name: "description", content: "Lumi admin panel." },
-      { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Admin — Lumi" },
-      { property: "og:description", content: "Lumi admin panel." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: AdminPage,
-});
-
-const empty: GramTask = { id: "", title: "", handle: "", url: "", kind: "channel" };
-
+import { createFileRoute } from '@tanstack/react-router';
+import { Pencil,Plus,Trash2,X,ShieldCheck,Send,RefreshCw } from 'lucide-react';
+import { useEffect,useState } from 'react';
+import { useQuery,useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { toast } from 'sonner';
+import { AppScreen } from '@/components/gram/AppScreen';
+import { Button } from '@/components/ui/button';
+import { lovable } from '@/integrations/lovable';
+import { LovableMark } from '@lovable.dev/cloud-auth-js/react';
+import { supabase } from '@/integrations/supabase/client';
+import { getWebApp } from '@/lib/telegram';
+import { adminOverview,saveAdminTask,deleteAdminTask,publishDailyPost } from '@/lib/lumi-admin.functions';
+import type { GramTask } from '@/lib/tasks';
+export const Route=createFileRoute('/101')({ head:()=>({ meta:[{ title:'Admin — Lumi' },{ name:'description',content:'Secure Lumi task management and statistics.' },{ name:'robots',content:'noindex, nofollow' },{ property:'og:title',content:'Admin — Lumi' },{ property:'og:description',content:'Secure Lumi task management and statistics.' },{ property:'og:type',content:'website' },{ name:'twitter:card',content:'summary' }] }),component:AdminPage });
 function AdminPage() {
-  const { tasks, save } = useTasks();
-  const { state } = useMining();
-  const [draft, setDraft] = useState<GramTask | null>(null);
-  const [editingId, setEditingId] = useState<string | null>(null);
-
-  const submit = () => {
-    if (!draft || !draft.title.trim() || !/^https?:\/\//.test(draft.url.trim())) return;
-    const clean = { ...draft, title: draft.title.trim(), handle: draft.handle.trim(), url: draft.url.trim() };
-    if (editingId) save(tasks.map((t) => (t.id === editingId ? { ...clean, id: editingId } : t)));
-    else save([...tasks, { ...clean, id: `task-${Date.now().toString(36)}` }]);
-    setDraft(null);
-    setEditingId(null);
-  };
-
-  const stats = [
-    { label: "Tasks", value: tasks.length },
-    { label: "Completed here", value: tasks.filter((t) => state.completedTasks.includes(t.id)).length },
-    { label: "NFTs owned", value: state.serverPurchases.length },
-    { label: "LUMI balance", value: state.coins.toFixed(2) },
-    { label: "Game LUMI today", value: state.gamesEarnedToday.toFixed(2) },
-    { label: "Ads watched", value: state.adsWatched },
-  ];
-
-  return (
-    <AppScreen>
-      <header className="mb-5 flex items-center justify-between gap-3" data-enter>
-        <div>
-          <h1 className="font-display text-3xl font-bold">Admin</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Tasks and statistics</p>
-        </div>
-        <Button className="rounded-full" onClick={() => { setDraft(empty); setEditingId(null); }}><Plus /> New task</Button>
-      </header>
-
-      <section className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3" data-enter>
-        {stats.map((s) => (
-          <div key={s.label} className="stone-surface p-4">
-            <p className="text-xs text-muted-foreground">{s.label}</p>
-            <p className="mt-1 font-display text-2xl font-bold tabular-nums">{s.value}</p>
-          </div>
-        ))}
-      </section>
-
-      {draft && (
-        <section className="stone-surface mb-5 space-y-3 p-4" data-enter>
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold">{editingId ? "Edit task" : "New task"}</h2>
-            <Button variant="ghost" size="icon" aria-label="Close" onClick={() => setDraft(null)}><X /></Button>
-          </div>
-          <Field label="Title" value={draft.title} onChange={(v) => setDraft({ ...draft, title: v })} />
-          <Field label="Handle" value={draft.handle} onChange={(v) => setDraft({ ...draft, handle: v })} />
-          <Field label="Link" value={draft.url} onChange={(v) => setDraft({ ...draft, url: v })} />
-          <label className="block text-sm">
-            <span className="text-muted-foreground">Type</span>
-            <select value={draft.kind} onChange={(e) => setDraft({ ...draft, kind: e.target.value as GramTask["kind"] })} className="mt-1 h-11 w-full rounded-xl bg-secondary px-3 outline-hidden">
-              <option value="channel">Channel</option>
-              <option value="group">Group</option>
-              <option value="app">App</option>
-            </select>
-          </label>
-          <Button className="h-11 w-full rounded-xl" onClick={submit}>Save task</Button>
-        </section>
-      )}
-
-      <ul className="space-y-2.5" data-enter>
-        {tasks.map((t) => (
-          <li key={t.id} className="stone-surface grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-3.5">
-            <div className="min-w-0">
-              <p className="truncate font-display text-sm font-bold">{t.title}</p>
-              <p className="truncate text-xs text-muted-foreground">{t.handle} · {t.kind}</p>
-            </div>
-            <div className="flex shrink-0 gap-1">
-              <Button variant="ghost" size="icon" aria-label={`Edit ${t.title}`} onClick={() => { setDraft(t); setEditingId(t.id); }}><Pencil /></Button>
-              <Button variant="ghost" size="icon" aria-label={`Delete ${t.title}`} onClick={() => save(tasks.filter((x) => x.id !== t.id))}><Trash2 className="text-destructive" /></Button>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </AppScreen>
-  );
-}
-
-function Field({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  return (
-    <label className="block text-sm">
-      <span className="text-muted-foreground">{label}</span>
-      <input value={value} onChange={(e) => onChange(e.target.value)} className="mt-1 h-11 w-full rounded-xl bg-secondary px-3 outline-hidden" />
-    </label>
-  );
+  const [initData,setInitData]=useState(''),[signedIn,setSignedIn]=useState(false),[draft,setDraft]=useState<GramTask|null>(null),[busy,setBusy]=useState(false);
+  const client=useQueryClient();
+  const overview=useServerFn(adminOverview),save=useServerFn(saveAdminTask),remove=useServerFn(deleteAdminTask),post=useServerFn(publishDailyPost);
+  useEffect(()=>{ setInitData(getWebApp()?.initData ?? ''); void supabase.auth.getSession().then(({ data })=>setSignedIn(Boolean(data.session))); const { data }=supabase.auth.onAuthStateChange((_event,session)=>setSignedIn(Boolean(session))); return ()=>data.subscription.unsubscribe(); },[]);
+  const query=useQuery({ queryKey:['lumi-admin',signedIn,Boolean(initData)],queryFn:()=>overview({ data:{ initData } }),enabled:signedIn || Boolean(initData),retry:false,refetchInterval:30000 });
+  const refresh=async()=>{ await Promise.all([client.invalidateQueries({ queryKey:['lumi-admin'] }),client.invalidateQueries({ queryKey:['lumi-tasks'] })]); };
+  const submit=async()=>{ if(!draft) return; setBusy(true); try { await save({ data:{ initData,task:draft } }); setDraft(null); await refresh(); toast.success('Task saved for all users.'); } catch(error) { toast.error(error instanceof Error ? error.message : 'Could not save task.'); } finally { setBusy(false); } };
+  const tasks=query.data?.tasks ?? [];
+  return <AppScreen>
+    <header className="mb-5 flex items-center justify-between gap-3"><h1 className="text-3xl font-bold">Admin</h1><ShieldCheck className="text-primary" /></header>
+    {!signedIn && !initData && <section className="space-y-4 py-8"><p className="text-muted-foreground">Open from Telegram as the @lumaeio owner, or sign in with an authorized admin account.</p><Button variant="outline" className="w-full" onClick={async()=>{ const result=await lovable.auth.signInWithOAuth('lovable',{ redirect_uri:window.location.origin+'/101' }); if(result.error) toast.error(result.error.message); }}><LovableMark /> Continue with Lovable</Button><Button variant="outline" className="w-full" onClick={async()=>{ const result=await lovable.auth.signInWithOAuth('google',{ redirect_uri:window.location.origin+'/101' }); if(result.error) toast.error(result.error.message); }}><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>Continue with Google</Button></section>}
+    {query.isLoading && <p role="status">Loading admin…</p>}
+    {query.error && <div role="alert" className="space-y-3 py-6"><p className="text-destructive">{query.error.message}</p><Button variant="outline" onClick={()=>query.refetch()}><RefreshCw /> Retry</Button></div>}
+    {query.data && <>
+      <section className="grid grid-cols-2 gap-4 border-y border-border py-5">{[{ label:'Players',value:query.data.stats.players },{ label:'Tasks',value:tasks.length },{ label:'Games played',value:query.data.stats.games },{ label:'Pending payments',value:query.data.stats.pendingPayments },{ label:'Posts delivered',value:query.data.stats.posts }].map(stat=><div key={stat.label}><p className="text-xs text-muted-foreground">{stat.label}</p><p className="text-2xl font-bold tabular-nums">{stat.value}</p></div>)}</section>
+      <div className="flex flex-wrap items-center justify-between gap-3 py-5"><p className="text-sm text-muted-foreground">{query.data.botLabel} · Bot token {query.data.botConfigured ? 'configured' : 'missing'}</p><Button variant="outline" disabled={busy || !query.data.botConfigured} onClick={async()=>{setBusy(true);try { const result=await post({ data:{ initData } }); toast.success(`${result.sent} sent · ${result.failed} failed`); await refresh(); } catch(error) { toast.error(String(error)); } finally {setBusy(false);} }}><Send /> Today's post</Button></div>
+      <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-bold">Tasks</h2><Button onClick={()=>setDraft({ id:crypto.randomUUID(),title:'',handle:'',url:'',kind:'channel' })}><Plus /> New task</Button></div>
+      {draft && <form onSubmit={event=>{event.preventDefault();void submit();}} className="mb-5 space-y-3 rounded-lg border border-border p-4"><div className="flex items-center justify-between"><h2 className="font-bold">{tasks.some(task=>task.id===draft.id) ? 'Edit task':'New task'}</h2><Button variant="ghost" size="icon" aria-label="Close" onClick={()=>setDraft(null)}><X /></Button></div>{(['title','handle','url'] as const).map(field=><label key={field} className="block text-sm"><span className="capitalize text-muted-foreground">{field}</span><input required={field!=='handle'} type={field==='url' ? 'url':'text'} maxLength={field==='url' ? 2048:120} value={draft[field]} onChange={event=>setDraft({ ...draft,[field]:event.target.value })} className="mt-1 h-11 w-full rounded-lg bg-secondary px-3" /></label>)}<label className="block text-sm">Type<select value={draft.kind} onChange={event=>setDraft({ ...draft,kind:event.target.value as GramTask['kind'] })} className="mt-1 h-11 w-full rounded-lg bg-secondary px-3"><option value="channel">Channel</option><option value="group">Group</option><option value="app">App</option></select></label><Button type="submit" disabled={busy} className="w-full">{busy ? 'Saving…':'Save task'}</Button></form>}
+      <ul className="divide-y divide-border">{tasks.map(task=><li key={task.id} className="flex items-center gap-3 py-4"><div className="min-w-0 flex-1"><p className="truncate font-bold">{task.title}</p><p className="truncate text-xs text-muted-foreground">{task.handle} · {task.kind}</p></div><Button variant="ghost" size="icon" aria-label={`Edit ${task.title}`} onClick={()=>setDraft({ ...task,kind:task.kind as GramTask['kind'] })}><Pencil /></Button><Button variant="ghost" size="icon" disabled={busy} aria-label={`Delete ${task.title}`} onClick={async()=>{if(!window.confirm(`Delete ${task.title}?`)) return;setBusy(true);try {await remove({ data:{ initData,id:task.id } });await refresh();} catch(error) {toast.error(String(error));} finally {setBusy(false);} }}><Trash2 className="text-destructive" /></Button></li>)}</ul>
+    </>}
+  </AppScreen>;
 }

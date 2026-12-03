@@ -9,7 +9,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { buildHintMessage, buildStartMessage, parseStartParam, withoutCustomEmoji } from "@/lib/bot-messages";
 import { z } from "zod";
 
-const TELEGRAM_API = "https://api.telegram.org";
+
 
 /** Same derivation the sandbox `setWebhook` call uses, so both sides agree. */
 async function webhookSecret(token: string): Promise<string> {
@@ -26,16 +26,8 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 async function callTelegram(token: string, method: string, payload: Record<string, unknown>) {
-  const response = await fetch(`${TELEGRAM_API}/bot${token}/${method}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const body = await response.text();
-  const data = JSON.parse(body) as { ok?: boolean; description?: string };
-  if (!response.ok || data.ok === false) {
-    throw new Error(`Telegram ${method} failed [${response.status}]: ${data.description ?? body}`);
-  }
+  const { telegramCall } = await import("@/lib/lumi-bot.server");
+  return telegramCall(method, payload, token);
 }
 
 async function sendWelcome(token: string, chatId: number, firstName: string, referrerId: number | null, userId: number | null) {
@@ -109,6 +101,13 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         if (typeof chatId !== "number") return Response.json({ ok: true, ignored: true });
 
         const text = (message?.text ?? "").trim();
+        if (message?.chat.type !== "private") return Response.json({ ok: true, ignored: true });
+        if (/^\/stop\b/i.test(text)) {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          await supabaseAdmin.from("lumi_players").update({ subscribed: false }).eq("id", chatId);
+          await callTelegram(token, "sendMessage", { chat_id: chatId, text: "Daily posts stopped. Send /start to subscribe again." });
+          return Response.json({ ok: true });
+        }
         const firstName = message?.from?.first_name ?? "";
 
         // Only authenticated private /start updates bind invitations. Repeated deliveries cannot rebind a player.
@@ -116,6 +115,8 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           try {
             const { registerTelegramPlayer } = await import("@/lib/referrals.server");
             await registerTelegramPlayer(chatId, firstName, parseStartParam(text));
+            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            await supabaseAdmin.from("lumi_players").update({ subscribed: true }).eq("id", chatId);
           } catch {
             // Non-2xx makes Telegram retry instead of silently losing the invitation.
             return Response.json({ ok: false, error: "Could not register invitation" }, { status: 503 });
@@ -127,7 +128,7 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
             await sendWelcome(token, chatId, firstName, parseStartParam(text), message?.from?.id ?? null);
           } catch (error) {
             console.error(String(error));
-            return Response.json({ ok: true, delivered: false });
+            return Response.json({ ok: false, delivered: false }, { status: 503 });
           }
           return Response.json({ ok: true });
         }
@@ -142,7 +143,7 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           });
         } catch (error) {
           console.error(String(error));
-          return Response.json({ ok: true, delivered: false });
+          return Response.json({ ok: false, delivered: false }, { status: 503 });
         }
         return Response.json({ ok: true });
       },

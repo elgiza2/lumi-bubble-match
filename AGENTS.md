@@ -29,8 +29,12 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Credit the welcome reward through the shared mining hook after hydration and live-price availability; the pure idempotent economy function prevents duplicate credits across pages.
+- Welcome balance is disabled; server-owned balances start at zero to respect removal of the bonus.
 - Keep generated STONE imagery in asset pointers and reuse the shared mint mark across navigation and balances so branding stays consistent.
 - Use shared reward-image pointers for game artwork across the five screens; global semantic tokens control the reference-inspired theme.
 
-- Mini games (Lumi Flight, 2048) live in src/components/games with pure rules in src/lib/game2048.ts; best scores are local-only because they grant no rewards.
+- Mini games live in src/components/games; best scores are local while reward balances are server-owned and capped by UTC day.
+- Telegram identity comes only from signed initData or authenticated webhook deliveries; privileged data stays in server-only helpers.
+- Admin task writes require a database admin role or a freshly verified Telegram community owner; the /101 UI is not an authorization boundary.
+- Bot credentials use encrypted environment secrets; the bot label is separate and never alters the token.
+- Wallet submissions are pending payments, not verified ownership or withdrawal eligibility.

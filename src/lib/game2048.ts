@@ -17,11 +17,11 @@ export function move(board: Board, dir: Dir): { board: Board; gained: number; mo
   const next = [...board];
   let gained = 0;
   for (const line of lines(dir)) {
-    const vals = line.map((i) => board[i]!).filter(Boolean);
+    const vals = line.map((i) => (board[i] ?? 0)).filter(Boolean);
     const merged: number[] = [];
     for (let k = 0; k < vals.length; k++) {
-      if (vals[k] === vals[k + 1]) { merged.push(vals[k]! * 2); gained += vals[k]! * 2; k++; }
-      else merged.push(vals[k]!);
+      if (vals[k] === vals[k + 1]) { merged.push((vals[k] ?? 0) * 2); gained += (vals[k] ?? 0) * 2; k++; }
+      else merged.push((vals[k] ?? 0));
     }
     line.forEach((idx, j) => (next[idx] = merged[j] ?? 0));
   }
@@ -32,7 +32,9 @@ export function addTile(board: Board, rand = Math.random): Board {
   const empty = board.flatMap((v, i) => (v ? [] : [i]));
   if (!empty.length) return board;
   const next = [...board];
-  next[empty[Math.floor(rand() * empty.length)]!] = rand() < 0.9 ? 2 : 4;
+  const position = empty[Math.floor(rand() * empty.length)];
+  if (position === undefined) return board;
+  next[position] = rand() < 0.9 ? 2 : 4;
   return next;
 }
 

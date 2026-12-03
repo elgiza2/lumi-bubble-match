@@ -41,3 +41,7 @@
 
 - [ ] Complete connected bot, /start, daily posts, persistent tasks and secure /101 admin
 - [ ] Verify receiving TON address in every payment flow
+
+- [ ] Direct secure bot configuration (no connector), add luma receiving label
+
+- [ ] Keep receiving address unchanged; luma is bot configuration label only
