@@ -38,3 +38,6 @@
 - [x] Replace all reward, server and bot welcome images with Lumi glass artwork
 - [ ] Telegram bot key for this project — waiting on the user to enter it
 - [x] Declutter pages, background-free images, real games (Lumi Flight, 2048)
+
+- [ ] Complete connected bot, /start, daily posts, persistent tasks and secure /101 admin
+- [ ] Verify receiving TON address in every payment flow
