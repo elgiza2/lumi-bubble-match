@@ -66,7 +66,6 @@ function ReferPage() {
       <section className="stone-surface game-banner p-5 sm:p-6" data-enter>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">Partner Network</p>
             <h1 className="mt-1 font-display text-3xl font-bold">Invite Friends</h1>
             <p className="mt-1 text-sm text-muted-foreground">Earn <span className="font-semibold text-accent">${REFERRAL_USD}</span> in {COIN_SYMBOL} per qualified friend</p>
             <p className="mt-3 font-display text-3xl font-bold tabular-nums">

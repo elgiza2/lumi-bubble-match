@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
-import { Check, ChevronLeft, ChevronRight, Cpu, Loader2, Wallet, Zap } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Loader2, Wallet, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { UserHeader } from "@/components/gram/UserHeader";
@@ -75,22 +75,8 @@ function ServersPage() {
     <section className="stone-surface mb-5 p-5" data-enter>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">Hardware Fleet</p>
-          <h1 className="mt-1 font-display text-3xl font-bold">Mining Servers</h1>
+                    <h1 className="mt-1 font-display text-3xl font-bold">Mining Servers</h1>
           <p className="mt-1 text-sm text-muted-foreground">Boost 2h yield or unlock withdrawals</p>
-        </div>
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/30">
-          <Cpu className="h-5 w-5" />
-        </span>
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-border bg-background/65 p-3">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Active Rigs</p>
-          <p className="mt-0.5 font-display text-xl font-bold tabular-nums">{state.serverPurchases.length}</p>
-        </div>
-        <div className="border-l border-border pl-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Extra Output</p>
-          <p className="mt-0.5 font-display text-xl font-bold text-success tabular-nums">+{serverSessionReward(state)} <span className="text-xs font-semibold">{COIN_SYMBOL}/2h</span></p>
         </div>
       </div>
       <div className="mt-4 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Server tiers">
@@ -113,12 +99,12 @@ function ServersPage() {
       </div>
     </section>
 
-    <div className="grid gap-3 md:grid-cols-2" data-enter>
+    <div className="grid gap-4 md:grid-cols-2" data-enter>
       {visible.map((server) => {
         const isOwned = owned(server.id);
         return <article key={server.id} className="stone-surface flex items-center gap-3.5 p-3.5 transition hover:border-primary/40">
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-border bg-background/70">
-            <img src={serverImages[server.imageIndex]?.url} alt={server.name} className="h-full w-full object-cover" loading="lazy" />
+          <div className="relative h-20 w-20 shrink-0">
+            <img src={serverImages[server.imageIndex]?.url} alt={server.name} className="h-full w-full object-contain" loading="lazy" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
@@ -153,7 +139,7 @@ function ServersPage() {
         <DialogTitle className="font-display">{submitted ? "Transaction submitted" : selected?.name}</DialogTitle>
         <DialogDescription>{submitted ? "Saved on this device. Blockchain confirmation and real payouts are not available yet." : "Approve the server purchase in your TON wallet."}</DialogDescription>
         {selected && <>
-          <img src={serverImages[selected.imageIndex]?.url} alt={selected.name} className="mx-auto aspect-square w-36 rounded-xl border border-border object-cover" />
+          <img src={serverImages[selected.imageIndex]?.url} alt={selected.name} className="mx-auto aspect-square w-40 object-contain" />
           <dl className="space-y-2.5 rounded-xl border border-border bg-background/70 p-3.5 text-sm">
             <div className="flex justify-between"><dt className="text-muted-foreground">Price</dt><dd className="font-display font-bold text-accent">{selected.priceTon} TON</dd></div>
             <div className="flex justify-between"><dt className="text-muted-foreground">Extra per 2h</dt><dd className="font-display font-bold text-success">+{selected.sessionReward} {COIN_SYMBOL}</dd></div>

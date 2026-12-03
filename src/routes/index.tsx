@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Cpu, Gift, Layers3, Sparkles, Users, Wallet, Zap } from "lucide-react";
+import { ArrowUpRight, Gift, Sparkles, Users, Wallet, Zap } from "lucide-react";
 import { AccountAgeSplash } from "@/components/gram/AccountAgeSplash";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { GramCoin } from "@/components/gram/GramCoin";
@@ -51,14 +51,14 @@ function HomePage() {
       />
     )}
     <UserHeader balance={state.coins} />
-    <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+    <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
       <div className="stone-home-console p-5 sm:p-7" data-enter>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-[11px] font-semibold text-foreground">
+          <span className="inline-flex items-center gap-2 inline-flex px-0 py-1 text-[11px] font-semibold text-foreground">
             <span className={`h-2 w-2 rounded-full ${mining ? "bg-primary animate-live" : "bg-muted-foreground"}`} />
             {done ? "Session complete" : mining ? `Active · ${formatRemaining(remainingMs)}` : "Console ready"}
           </span>
-          <a href={GRAM_SWAP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-1 text-[11px] font-semibold text-success transition hover:border-success/40">
+          <a href={GRAM_SWAP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 px-0 py-1 text-[11px] font-semibold text-success transition hover:border-success/40">
             <span className="h-1.5 w-1.5 rounded-full bg-success animate-live" />
             1 {COIN_SYMBOL} = {prices.coin != null ? formatUsd(prices.coin) : "$—"}
             <ArrowUpRight className="h-3 w-3" />
@@ -97,7 +97,7 @@ function HomePage() {
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-[1fr_auto]">
+        <div className="mt-6 grid grid-cols-1">
           <Button
             onClick={onMainButton}
             disabled={mining && !done}
@@ -106,17 +106,14 @@ function HomePage() {
             {done ? <Gift className="h-5 w-5" /> : <Zap className="h-5 w-5" />}
             {done ? `Claim ${reward} ${COIN_SYMBOL}` : mining ? `Mining · ${formatRemaining(remainingMs)}` : reward > 0 ? "Start mining" : "Daily limit reached"}
           </Button>
-          <Button asChild variant="outline" className="h-13 rounded-xl border-border bg-background/70 px-5 font-display font-semibold">
-            <Link to="/servers"><Cpu className="h-4 w-4 text-primary" /> Boost Rigs</Link>
-          </Button>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-border bg-background/60 p-3 text-center">
+        <div className="mt-6 grid grid-cols-3 gap-2 text-center">
           <div>
             <p className="font-display text-lg font-bold tabular-nums text-foreground">{reward}</p>
             <p className="text-[11px] text-muted-foreground">{COIN_SYMBOL} / 2h</p>
           </div>
-          <div className="border-x border-border">
+          <div>
             <p className="font-display text-lg font-bold tabular-nums text-foreground">{minedToday}<span className="text-xs font-normal text-muted-foreground">/{dailyCap}</span></p>
             <p className="text-[11px] text-muted-foreground">Today</p>
           </div>
@@ -127,7 +124,7 @@ function HomePage() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4">
         <article className="stone-surface game-banner flex items-center gap-4 p-4 sm:p-5" data-enter>
           <img src={rewardImages.gift.url} alt="" className="h-14 w-14 shrink-0 object-contain" />
           <div className="min-w-0 flex-1">
@@ -172,32 +169,6 @@ function HomePage() {
           </Link>
         </div>
 
-        <div className="stone-surface divide-y divide-border overflow-hidden" data-enter>
-          <Link to="/tasks" className="flex items-center justify-between gap-3 px-4 py-3.5 transition hover:bg-secondary/50">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-success/15 text-success">
-                <Layers3 className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-sm font-bold">Partner Tasks</p>
-                <p className="text-xs text-muted-foreground">Earn +${TASK_USD} in {COIN_SYMBOL} each</p>
-              </div>
-            </div>
-            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-          </Link>
-          <Link to="/servers" className="flex items-center justify-between gap-3 px-4 py-3.5 transition hover:bg-secondary/50">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                <Cpu className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-sm font-bold">Mining Servers</p>
-                <p className="text-xs text-muted-foreground">90 rigs · from 1 TON</p>
-              </div>
-            </div>
-            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-          </Link>
-        </div>
       </div>
     </section>
   </AppScreen>;
