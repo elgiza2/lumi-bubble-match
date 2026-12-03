@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -46,34 +46,31 @@
 }
 
 :root {
-  color-scheme: light;
-  --radius: 1.4rem;
-  --background: oklch(0.975 0.006 250);
-  --foreground: oklch(0.2 0.012 260);
-  --card: oklch(1 0 0 / 0.62);
-  --popover: oklch(1 0 0 / 0.78);
-  --primary: oklch(0.6 0.2 256);
-  --primary-end: oklch(0.66 0.19 285);
-  --primary-foreground: oklch(0.995 0 0);
-  --secondary: oklch(0.93 0.008 255 / 0.8);
-  --muted: oklch(0.95 0.006 255 / 0.8);
-  --muted-foreground: oklch(0.52 0.015 260);
-  --accent: oklch(0.66 0.19 285);
-  --success: oklch(0.68 0.17 150);
-  --destructive: oklch(0.62 0.22 25);
-  --border: oklch(0.4 0.02 260 / 0.09);
-  --stone-sheen: oklch(1 0 0 / 0.5);
-  --stone-glow: oklch(0.8 0.1 256 / 0.25);
-  --blob-1: oklch(0.82 0.11 250 / 0.55);
-  --blob-2: oklch(0.85 0.1 300 / 0.5);
-  --blob-3: oklch(0.88 0.09 190 / 0.45);
-  --shadow-primary: 0 10px 26px -12px color-mix(in oklab, var(--primary) 45%, transparent);
-  --stone-shadow: 0 18px 40px -24px oklch(0.3 0.04 260 / 0.28), inset 0 1px 0 oklch(1 0 0 / 0.8);
+  color-scheme: dark;
+  --radius: 1.25rem;
+  --background: oklch(0.155 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(1 0 0 / 0.01);
+  --popover: oklch(0.12 0 0 / 0.55);
+  --primary: oklch(0.62 0.16 257);
+  --primary-end: oklch(0.78 0.15 220);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(1 0 0 / 0.06);
+  --muted: oklch(1 0 0 / 0.05);
+  --muted-foreground: oklch(1 0 0 / 0.6);
+  --accent: oklch(0.8 0.14 215);
+  --success: oklch(0.72 0.15 160);
+  --destructive: oklch(0.65 0.21 25);
+  --border: oklch(1 0 0 / 0.1);
+  --stone-sheen: oklch(1 0 0 / 0.04);
+  --stone-glow: transparent;
+  --shadow-primary: 0 10px 30px -12px color-mix(in oklab, var(--accent) 45%, transparent);
+  --stone-shadow: inset 0 1px 1px oklch(1 0 0 / 0.1);
   --gradient-peach: linear-gradient(135deg, var(--primary), var(--primary-end));
-  --gradient-symbol: linear-gradient(110deg, var(--primary) 15%, var(--accent));
+  --gradient-symbol: linear-gradient(to right, #091020 0%, #0B2551 12.5%, #A4F4FD 32.5%, #00d2ff 50%, #0B2551 67.5%, #091020 87.5%, #091020 100%);
   --gradient-glow: none;
   --gradient-ring: linear-gradient(140deg, var(--primary), var(--accent));
-  --gradient-core: oklch(1 0 0);
+  --gradient-core: oklch(0.12 0 0);
   --coin-core-edge: var(--background);
   --peach: var(--accent);
   --peach-deep: var(--primary);
@@ -139,8 +136,61 @@
 }
 @utility text-symbol-gradient {
   background-image: var(--gradient-symbol);
+  background-size: 200% auto;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: url(#c3-noise);
+  animation: shiny 6s linear infinite;
+}
+@keyframes shiny {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.app-video {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.app-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.app-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, oklch(0.155 0 0 / 0.35), oklch(0.155 0 0 / 0.75));
+}
+.liquid-glass,
+.stone-surface,
+.stone-home-console,
+.stone-dock {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+.liquid-glass::before,
+.stone-surface::before,
+.stone-home-console::before,
+.stone-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  pointer-events: none;
+}
+.stone-dock {
+  backdrop-filter: blur(20px);
+  background: rgba(12, 12, 12, 0.45);
 }
 @utility coin-ring {
   background: var(--gradient-ring);
@@ -196,40 +246,9 @@
   isolation: isolate;
   min-height: 100dvh;
   overflow-x: clip;
-  background-color: var(--background);
+  background-color: #0c0c0c;
 }
-.stone-app::before,
-.stone-app::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  width: 70vmax;
-  height: 70vmax;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  will-change: transform;
-}
-.stone-app::before {
-  top: -25vmax;
-  left: -20vmax;
-  background: radial-gradient(circle, var(--blob-1), transparent 65%);
-  animation: drift-a 22s ease-in-out infinite alternate;
-}
-.stone-app::after {
-  right: -25vmax;
-  bottom: -25vmax;
-  background:
-    radial-gradient(circle at 30% 30%, var(--blob-2), transparent 60%),
-    radial-gradient(circle at 70% 70%, var(--blob-3), transparent 60%);
-  animation: drift-b 28s ease-in-out infinite alternate;
-}
-@keyframes drift-a {
-  to { transform: translate(18vmax, 14vmax) scale(1.15); }
-}
-@keyframes drift-b {
-  to { transform: translate(-16vmax, -18vmax) scale(1.1); }
-}
+
 
 .stone-main {
   position: relative;
