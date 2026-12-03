@@ -16,7 +16,7 @@ export const WELCOME_USD = 44; // Default 4-year account reward; actual reward s
 export const TASK_USD = 5;
 export const REFERRAL_USD = 7;
 
-export const MIN_WITHDRAWAL = 150; // Minimum withdrawable amount of the selected currency.
+export const MIN_WITHDRAWAL = 150; // LUMI only; GRAM needs just a positive balance.
 export const WITHDRAWAL_FEE = 0.22; // GRAM, paid by the user first
 export const WITHDRAWAL_REFERRALS = 3; // friends to invite after paying the fee
 export const WITHDRAWAL_ADS = 2; // ads to watch after invites (or a server)
@@ -206,13 +206,14 @@ export interface WithdrawalCheck {
 
 export const checkWithdrawal = (input: {
   balance: number; // Selected currency amount, LUMI or GRAM
+  asset?: "LUMI" | "GRAM";
   feePaid: boolean;
   referrals: number; // Qualified referrals only: an invited friend counts once their account is verified.
   purchasedServer?: boolean;
   adsWatched?: number;
 }): WithdrawalCheck => {
   const adsOk = (input.adsWatched ?? 0) >= WITHDRAWAL_ADS;
-  const balanceOk = Number.isFinite(input.balance) && input.balance >= MIN_WITHDRAWAL;
+  const balanceOk = Number.isFinite(input.balance) && (input.asset === "GRAM" ? input.balance > 0 : input.balance >= MIN_WITHDRAWAL);
   const invitesOk = input.referrals >= WITHDRAWAL_REFERRALS || input.purchasedServer === true;
   const nextStep: WithdrawalStep = !input.feePaid
     ? "fee"

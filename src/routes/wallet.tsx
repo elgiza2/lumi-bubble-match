@@ -417,6 +417,7 @@ function WithdrawSheet({
 }) {
   const check = checkWithdrawal({
     balance: amount,
+    asset,
     feePaid,
     referrals,
     purchasedServer,
@@ -442,10 +443,8 @@ function WithdrawSheet({
     { id: "fee", label: "Verify wallet", detail: `${WITHDRAWAL_FEE} GRAM one-time`, done: feePaid },
     { id: "invites", label: "Invite friends", detail: purchasedServer ? "Pengu NFT owner" : `${Math.min(referrals, WITHDRAWAL_REFERRALS)} / ${WITHDRAWAL_REFERRALS} verified`, done: check.invitesOk },
     { id: "ads", label: "Watch ads", detail: `${Math.min(adsWatched, WITHDRAWAL_ADS)} / ${WITHDRAWAL_ADS}`, done: adsWatched >= WITHDRAWAL_ADS },
-    { id: "balance", label: `Reach ${MIN_WITHDRAWAL} ${asset}`, detail: `${amount.toFixed(2)} / ${MIN_WITHDRAWAL}`, done: check.balanceOk },
+    { id: "balance", label: asset === "LUMI" ? `Reach ${MIN_WITHDRAWAL} LUMI` : "Add GRAM balance", detail: asset === "LUMI" ? `${amount.toFixed(2)} / ${MIN_WITHDRAWAL} LUMI minimum` : "Convert LUMI to GRAM first", done: check.balanceOk },
   ];
-  const doneCount = steps.filter((s) => s.done).length;
-  const minProgress = Math.min(100, (amount / MIN_WITHDRAWAL) * 100);
   const watchAd = async () => {
     setError(null);
     setPaying(true);
@@ -482,37 +481,27 @@ function WithdrawSheet({
           {asset === "GRAM" ? gramBalance.toFixed(3) : stonBalance.toFixed(2)}
           <span className="ml-2 text-lg text-muted-foreground">{asset}</span>
         </p>
-        <div className="mx-auto mt-3 max-w-[260px]">
-          <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
-            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${minProgress}%` }} />
-          </div>
-          <p className="mt-1.5 text-xs text-muted-foreground">Minimum withdrawal {MIN_WITHDRAWAL} {asset}</p>
-        </div>
       </div>
 
-      <div className="mt-5 rounded-3xl border border-border bg-card/70 p-2">
-        <div className="flex items-center justify-between px-3 pb-2 pt-1">
-          <span className="font-display text-sm font-bold">Verification</span>
-          <span className="text-xs font-semibold text-muted-foreground">{doneCount}/{steps.length}</span>
-        </div>
-        <ol>
-          {steps.map((step, i) => {
-            const current = step.id === check.nextStep;
-            return (
-              <li key={step.id} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl px-3 py-2.5 ${current ? "bg-primary/10" : ""}`}>
-                <span className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${step.done ? "bg-success text-background" : current ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"}`}>
-                  {step.done ? <Check className="h-4 w-4" /> : i + 1}
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold">{step.label}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{step.detail}</span>
-                </span>
-                {current && <ChevronRight className="h-4 w-4 text-primary" />}
-              </li>
-            );
-          })}
-        </ol>
-      </div>
+      {(() => {
+        const index = steps.findIndex((step) => step.id === check.nextStep);
+        const step = steps[index];
+        if (!step) return null;
+        return (
+          <div className="mt-5 rounded-3xl border border-border bg-card/70 p-4 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Step {index + 1} of {steps.length}
+            </p>
+            <div className="mx-auto mt-3 flex max-w-[180px] gap-1.5">
+              {steps.map((s, i) => (
+                <span key={s.id} className={`h-1.5 flex-1 rounded-full ${i < index ? "bg-success" : i === index ? "bg-primary" : "bg-secondary"}`} />
+              ))}
+            </div>
+            <p className="mt-4 font-display text-lg font-bold">{step.label}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{step.detail}</p>
+          </div>
+        );
+      })()}
 
       {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
 

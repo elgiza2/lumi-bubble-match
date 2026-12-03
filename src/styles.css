@@ -150,7 +150,7 @@
 .app-video {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 }
 .app-video video {
@@ -246,8 +246,9 @@
   isolation: isolate;
   min-height: 100dvh;
   overflow-x: clip;
-  background-color: #0c0c0c;
+  background-color: transparent;
 }
+html, body { background-color: #0c0c0c; }
 
 
 .stone-main {
@@ -336,9 +337,7 @@
     var(--shadow-primary);
 }
 
-[data-enter] {
-  animation: enter-soft 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+
 @keyframes enter-soft {
   from {
     opacity: 0;

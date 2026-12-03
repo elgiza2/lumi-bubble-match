@@ -33,6 +33,8 @@ describe("withdrawal rules", () => {
     expect(MIN_WITHDRAWAL).toBe(150);
     expect(checkWithdrawal({ ...ready, balance: 149.99 }).nextStep).toBe("balance");
     expect(checkWithdrawal({ ...ready, balance: 150 }).allowed).toBe(true);
+    expect(checkWithdrawal({ ...ready, asset: "GRAM", balance: 0.5 }).allowed).toBe(true);
+    expect(checkWithdrawal({ ...ready, asset: "GRAM", balance: 0 }).allowed).toBe(false);
     expect(WITHDRAWAL_FEE).toBe(0.22);
     expect(WITHDRAWAL_REFERRALS).toBe(3);
   });
