@@ -22,6 +22,7 @@ export type Database = {
           network: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           claimed?: boolean
           created_at?: string
@@ -54,6 +55,7 @@ export type Database = {
           reward: number
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -80,21 +82,22 @@ export type Database = {
       }
       adey_bot_sessions: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           flow: string
           step: string
           tg_id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           flow: string
           step: string
           tg_id: number
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           flow?: string
           step?: string
           tg_id?: number
@@ -111,6 +114,7 @@ export type Database = {
           last_posted_at: string | null
           text: string
         }
+        ComputedFields: never
         Insert: {
           button_text?: string
           created_at?: string
@@ -153,6 +157,7 @@ export type Database = {
           verify_reward: number
           verify_wallet: string
         }
+        ComputedFields: never
         Insert: {
           ad_reward?: number
           admin_ids?: number[]
@@ -212,6 +217,7 @@ export type Database = {
           score: number
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           contest: string
           created_at?: string
@@ -252,6 +258,7 @@ export type Database = {
           sent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cursor?: number
@@ -281,6 +288,7 @@ export type Database = {
           ref: string | null
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -313,6 +321,7 @@ export type Database = {
           referred_id: number
           referrer_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           referred_id: number
@@ -346,6 +355,7 @@ export type Database = {
           task_id: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           task_id: string
@@ -387,6 +397,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           chat_id?: string
           created_at?: string
@@ -440,6 +451,7 @@ export type Database = {
           verified_at: string | null
           wallet_address: string | null
         }
+        ComputedFields: never
         Insert: {
           ads_watched?: number
           balance?: number
@@ -501,6 +513,7 @@ export type Database = {
           tx_hash: string | null
           wallet: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -542,6 +555,7 @@ export type Database = {
           tx_hash: string
           wallet_address: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -582,6 +596,7 @@ export type Database = {
           tokens: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -617,6 +632,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actions?: number
           period: string
@@ -645,18 +661,19 @@ export type Database = {
           email: string | null
           external_account_id: string | null
           id: string
-          meta: Json
+          meta: NonNullable<Json>
           provider: string
           status: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
           external_account_id?: string | null
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           provider: string
           status?: string
           updated_at?: string
@@ -667,7 +684,7 @@ export type Database = {
           email?: string | null
           external_account_id?: string | null
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           provider?: string
           status?: string
           updated_at?: string
@@ -689,6 +706,7 @@ export type Database = {
           day: string
           telegram_id: number
         }
+        ComputedFields: never
         Insert: {
           count?: number
           day: string
@@ -709,6 +727,7 @@ export type Database = {
           telegram_id: number | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           created_at?: string
@@ -729,17 +748,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -753,6 +773,7 @@ export type Database = {
           rank: number
           telegram_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -787,6 +808,7 @@ export type Database = {
           gift_id: string
           telegram_id: number
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           gift_id: string
@@ -815,6 +837,7 @@ export type Database = {
           id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -839,6 +862,7 @@ export type Database = {
           sent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cursor?: number
           done?: boolean
@@ -865,6 +889,7 @@ export type Database = {
           reason: string
           telegram_id: number
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -896,6 +921,7 @@ export type Database = {
           sort: number
           unlock_ads: number
         }
+        ComputedFields: never
         Insert: {
           boost_pct: number
           id: string
@@ -924,6 +950,7 @@ export type Database = {
           operator_id: string
           telegram_id: number
         }
+        ComputedFields: never
         Insert: {
           acquired_at?: string
           operator_id: string
@@ -960,6 +987,7 @@ export type Database = {
           source: string
           telegram_id: number
         }
+        ComputedFields: never
         Insert: {
           acquired_at?: string
           expires_at: string
@@ -1008,6 +1036,7 @@ export type Database = {
           telegram_id: number
           tx_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_nano: number
           confirmed_at?: string | null
@@ -1082,6 +1111,7 @@ export type Database = {
           username: string | null
           wallet_address: string | null
         }
+        ComputedFields: never
         Insert: {
           activated?: boolean
           ad_last_at?: string | null
@@ -1164,6 +1194,7 @@ export type Database = {
           status: string
           text: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -1201,6 +1232,7 @@ export type Database = {
           unlock: string
           unlock_goal: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           daily_rate: number
@@ -1242,6 +1274,7 @@ export type Database = {
           task_id: string
           telegram_id: number
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           period: string
@@ -1289,6 +1322,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           chat_username?: string | null
@@ -1339,6 +1373,7 @@ export type Database = {
           telegram_id: number
           wallet: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount: number
@@ -1394,6 +1429,7 @@ export type Database = {
           provider: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -1440,6 +1476,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attendees?: string[]
           created_at?: string
@@ -1499,6 +1536,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_expires_at?: string | null
           access_token_enc?: string | null
@@ -1540,6 +1578,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -1576,16 +1615,17 @@ export type Database = {
       daily_briefs: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           period: string
           summary: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           period: string
           summary?: string
@@ -1594,7 +1634,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           period?: string
           summary?: string
@@ -1616,7 +1656,7 @@ export type Database = {
           account_id: string
           ai_analysis: Json | null
           ai_translation: Json | null
-          attachments: Json
+          attachments: NonNullable<Json>
           body: string
           body_purged_at: string | null
           box: Database["public"]["Enums"]["mail_box"]
@@ -1642,11 +1682,12 @@ export type Database = {
           user_id: string
           vip: boolean
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           ai_analysis?: Json | null
           ai_translation?: Json | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           body?: string
           body_purged_at?: string | null
           box?: Database["public"]["Enums"]["mail_box"]
@@ -1660,7 +1701,7 @@ export type Database = {
           labels?: string[]
           links?: string[]
           priority?: number
-          search_vector?: unknown
+          search_vector?: never
           sent_at?: string
           shield_verdict?: string
           snippet?: string | null
@@ -1676,7 +1717,7 @@ export type Database = {
           account_id?: string
           ai_analysis?: Json | null
           ai_translation?: Json | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           body?: string
           body_purged_at?: string | null
           box?: Database["public"]["Enums"]["mail_box"]
@@ -1690,7 +1731,7 @@ export type Database = {
           labels?: string[]
           links?: string[]
           priority?: number
-          search_vector?: unknown
+          search_vector?: never
           sent_at?: string
           shield_verdict?: string
           snippet?: string | null
@@ -1727,6 +1768,7 @@ export type Database = {
           rating: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1759,6 +1801,7 @@ export type Database = {
           telegram_id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name?: string
@@ -1795,6 +1838,7 @@ export type Database = {
           updated_at: string
           withdrawal_id: string
         }
+        ComputedFields: never
         Insert: {
           coin_price_usd?: number | null
           created_at?: string
@@ -1853,6 +1897,7 @@ export type Database = {
           updated_at: string
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -1905,6 +1950,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           composio_account_id?: string | null
           connected_at?: string | null
@@ -1966,6 +2012,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action?: string
           created_at?: string
@@ -2011,6 +2058,7 @@ export type Database = {
           onboarded_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -2038,6 +2086,7 @@ export type Database = {
           key: string
           ran_at: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           ran_at?: string
@@ -2060,6 +2109,7 @@ export type Database = {
           telegram_id: number
           tx_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           comment: string
@@ -2107,6 +2157,7 @@ export type Database = {
           turbo_until: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name?: string | null
@@ -2143,6 +2194,7 @@ export type Database = {
           role: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role: string
@@ -2164,6 +2216,7 @@ export type Database = {
           title: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -2190,6 +2243,7 @@ export type Database = {
           telegram_id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name?: string
@@ -2226,6 +2280,7 @@ export type Database = {
           updated_at: string
           withdrawal_id: string
         }
+        ComputedFields: never
         Insert: {
           coin_price_usd?: number | null
           created_at?: string
@@ -2284,6 +2339,7 @@ export type Database = {
           updated_at: string
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -2330,6 +2386,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -2378,6 +2435,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           added?: number
@@ -2428,6 +2486,7 @@ export type Database = {
           specialty: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           boost: number
           created_at?: string
@@ -2455,19 +2514,20 @@ export type Database = {
           created_at: string
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           created_at?: string
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -2483,6 +2543,7 @@ export type Database = {
           winner_id: number | null
           winning_score: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day: string
@@ -2524,6 +2585,7 @@ export type Database = {
           player_id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           claimed_at?: string | null
@@ -2556,15 +2618,16 @@ export type Database = {
           key: string
           last_run: string | null
           locked_until: string | null
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
           last_run?: string | null
           locked_until?: string | null
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -2572,7 +2635,7 @@ export type Database = {
           key?: string
           last_run?: string | null
           locked_until?: string | null
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -2587,6 +2650,7 @@ export type Database = {
           reference: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -2622,6 +2686,7 @@ export type Database = {
           server_id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           player_id: number
@@ -2665,6 +2730,7 @@ export type Database = {
           updated_at: string
           used: boolean
         }
+        ComputedFields: never
         Insert: {
           amount_ton: number
           created_at?: string
@@ -2723,6 +2789,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           active_character?: string | null
           ads?: number
@@ -2792,6 +2859,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           body: string
@@ -2833,6 +2901,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           player_id: number
@@ -2868,6 +2937,7 @@ export type Database = {
           unlock_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: number
@@ -2901,6 +2971,7 @@ export type Database = {
           task_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           player_id: number
@@ -2943,6 +3014,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -2981,6 +3053,7 @@ export type Database = {
           tx_hash: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           amount: number
@@ -3034,6 +3107,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -3084,6 +3158,7 @@ export type Database = {
           role: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           created_at?: string
@@ -3102,17 +3177,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -3128,6 +3204,7 @@ export type Database = {
           tg_id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contest_day: string
           created_at?: string
@@ -3172,6 +3249,7 @@ export type Database = {
           target: number | null
           unlock: string
         }
+        ComputedFields: never
         Insert: {
           bonus?: number
           id: string
@@ -3202,6 +3280,7 @@ export type Database = {
           gift_id: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           gift_id: string
@@ -3238,6 +3317,7 @@ export type Database = {
           id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           claims?: number
@@ -3265,11 +3345,12 @@ export type Database = {
           finished_at: string | null
           id: string
           kind: string
-          payload: Json
+          payload: NonNullable<Json>
           sent: number
           slot_key: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cursor?: number
@@ -3278,7 +3359,7 @@ export type Database = {
           finished_at?: string | null
           id?: string
           kind: string
-          payload?: Json
+          payload?: NonNullable<Json>
           sent?: number
           slot_key: string
           status?: string
@@ -3291,7 +3372,7 @@ export type Database = {
           finished_at?: string | null
           id?: string
           kind?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           sent?: number
           slot_key?: string
           status?: string
@@ -3307,6 +3388,7 @@ export type Database = {
           ref: string | null
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -3331,6 +3413,7 @@ export type Database = {
           crew_id: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           acquired_at?: string
           crew_id: string
@@ -3367,6 +3450,7 @@ export type Database = {
           source: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           acquired_at?: string
           expires_at?: string | null
@@ -3415,6 +3499,7 @@ export type Database = {
           tg_id: number
           tx_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_gram: number
           created_at?: string
@@ -3487,7 +3572,9 @@ export type Database = {
           turbo_until: string | null
           username: string | null
           wallet: string | null
+          tln_mult: number | null
         }
+        ComputedFields: "tln_mult"
         Insert: {
           active_invites?: number
           ads_day?: string
@@ -3580,6 +3667,7 @@ export type Database = {
           unlock: string
           unlock_target: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           duration_days?: number | null
@@ -3616,6 +3704,7 @@ export type Database = {
           task_id: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           period?: string
@@ -3665,6 +3754,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           chat?: string | null
@@ -3715,6 +3805,7 @@ export type Database = {
           tg_id: number
           tx_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           amount: number
@@ -3765,6 +3856,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -3791,6 +3883,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auto_summarize?: boolean
           auto_translate?: boolean
@@ -3827,18 +3920,22 @@ export type Database = {
         Row: {
           created_at: string
           id: number
+          provider: string
           reward: number
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
+          provider?: string
           reward: number
           tg_id: number
         }
         Update: {
           created_at?: string
           id?: number
+          provider?: string
           reward?: number
           tg_id?: number
         }
@@ -3858,6 +3955,7 @@ export type Database = {
           role: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role: string
@@ -3876,6 +3974,7 @@ export type Database = {
           claimed_at: string | null
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           claimed_at?: string | null
@@ -3904,6 +4003,7 @@ export type Database = {
           streak_day: number
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -3928,12 +4028,79 @@ export type Database = {
           },
         ]
       }
+      wall_energy: {
+        Row: {
+          created_at: string
+          energy: number
+          regenerated_at: string
+          tg_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          energy?: number
+          regenerated_at?: string
+          tg_id: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          energy?: number
+          regenerated_at?: string
+          tg_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_energy_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: true
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_game_ad_claims: {
+        Row: {
+          benefit: string
+          created_at: string
+          request_id: string
+          result: NonNullable<Json>
+          tg_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          benefit: string
+          created_at?: string
+          request_id: string
+          result?: NonNullable<Json>
+          tg_id: number
+        }
+        Update: {
+          benefit?: string
+          created_at?: string
+          request_id?: string
+          result?: NonNullable<Json>
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_game_ad_claims_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
       wall_gift_claims: {
         Row: {
           created_at: string
           gift_id: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           gift_id: string
@@ -3968,6 +4135,7 @@ export type Database = {
           expires_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -3989,6 +4157,7 @@ export type Database = {
           tg_id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           hero: number
           level?: number
@@ -4016,6 +4185,7 @@ export type Database = {
           locked_until: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           locked_until?: string
           name: string
@@ -4033,6 +4203,7 @@ export type Database = {
           payment_id: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           pass_number?: never
@@ -4068,6 +4239,7 @@ export type Database = {
           design: number
           reserved: number
         }
+        ComputedFields: never
         Insert: {
           cap: number
           design: number
@@ -4088,6 +4260,7 @@ export type Database = {
           serial: number
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           design: number
@@ -4129,11 +4302,12 @@ export type Database = {
           losses: number
           plays_used: number
           step: number
-          story: Json
+          story: NonNullable<Json>
           tg_id: number
           updated_at: string
           wins: number
         }
+        ComputedFields: never
         Insert: {
           ads_used?: number
           bonus_plays?: number
@@ -4143,7 +4317,7 @@ export type Database = {
           losses?: number
           plays_used?: number
           step?: number
-          story?: Json
+          story?: NonNullable<Json>
           tg_id: number
           updated_at?: string
           wins?: number
@@ -4157,7 +4331,7 @@ export type Database = {
           losses?: number
           plays_used?: number
           step?: number
-          story?: Json
+          story?: NonNullable<Json>
           tg_id?: number
           updated_at?: string
           wins?: number
@@ -4172,6 +4346,7 @@ export type Database = {
           ending: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           coins: number
           created_at?: string
@@ -4200,6 +4375,7 @@ export type Database = {
           tg_id: number
           tx_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_nano: number
           coins: number
@@ -4241,6 +4417,7 @@ export type Database = {
           spins_at: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           keys?: number
@@ -4278,6 +4455,7 @@ export type Database = {
           revenge: boolean
           victim: number
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           attacker: number
@@ -4300,6 +4478,229 @@ export type Database = {
         }
         Relationships: []
       }
+      wall_squad_contributions: {
+        Row: {
+          created_at: string
+          points: number
+          squad_id: string
+          tg_id: number
+          updated_at: string
+          week: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          points?: number
+          squad_id: string
+          tg_id: number
+          updated_at?: string
+          week: string
+        }
+        Update: {
+          created_at?: string
+          points?: number
+          squad_id?: string
+          tg_id?: number
+          updated_at?: string
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_contributions_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_squad_contributions_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_squad_members: {
+        Row: {
+          created_at: string
+          squad_id: string
+          tg_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          squad_id: string
+          tg_id: number
+        }
+        Update: {
+          created_at?: string
+          squad_id?: string
+          tg_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_members_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_squad_members_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: true
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_squad_payouts: {
+        Row: {
+          amount: number
+          created_at: string
+          squad_id: string
+          tg_id: number
+          week: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          squad_id: string
+          tg_id: number
+          week: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          squad_id?: string
+          tg_id?: number
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_payouts_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wall_squad_payouts_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
+      wall_squad_scores: {
+        Row: {
+          ads: number
+          created_at: string
+          points: number
+          prize_gram: number
+          rank: number | null
+          referrals: number
+          squad_id: string
+          updated_at: string
+          week: string
+        }
+        ComputedFields: never
+        Insert: {
+          ads?: number
+          created_at?: string
+          points?: number
+          prize_gram?: number
+          rank?: number | null
+          referrals?: number
+          squad_id: string
+          updated_at?: string
+          week: string
+        }
+        Update: {
+          ads?: number
+          created_at?: string
+          points?: number
+          prize_gram?: number
+          rank?: number | null
+          referrals?: number
+          squad_id?: string
+          updated_at?: string
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squad_scores_squad_id_fkey"
+            columns: ["squad_id"]
+            isOneToOne: false
+            referencedRelation: "wall_squads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wall_squad_weeks: {
+        Row: {
+          created_at: string
+          prize_pool: number
+          settled_at: string
+          week: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          prize_pool?: number
+          settled_at?: string
+          week: string
+        }
+        Update: {
+          created_at?: string
+          prize_pool?: number
+          settled_at?: string
+          week?: string
+        }
+        Relationships: []
+      }
+      wall_squads: {
+        Row: {
+          captain: number
+          created_at: string
+          emblem: string
+          id: string
+          member_count: number
+          name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          captain: number
+          created_at?: string
+          emblem?: string
+          id?: string
+          member_count?: number
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          captain?: number
+          created_at?: string
+          emblem?: string
+          id?: string
+          member_count?: number
+          name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_squads_captain_fkey"
+            columns: ["captain"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+        ]
+      }
       wall_story_attempts: {
         Row: {
           chapter: number
@@ -4312,6 +4713,7 @@ export type Database = {
           tg_id: number
           tries: number
         }
+        ComputedFields: never
         Insert: {
           chapter: number
           day: string
@@ -4355,6 +4757,7 @@ export type Database = {
           story: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           answer_norm: string
           hint: string
@@ -4386,6 +4789,7 @@ export type Database = {
           letters: number
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           blades?: number
           created_at?: string
@@ -4420,6 +4824,7 @@ export type Database = {
           task_id: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           claims_count?: number
           last_claimed_at?: string | null
@@ -4468,6 +4873,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string
@@ -4502,6 +4908,89 @@ export type Database = {
         }
         Relationships: []
       }
+      wall_tournament_entries: {
+        Row: {
+          ads_count: number
+          final_rank: number | null
+          points: number
+          prize_gram: number
+          referrals_count: number
+          tg_id: number
+          tournament_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ads_count?: number
+          final_rank?: number | null
+          points?: number
+          prize_gram?: number
+          referrals_count?: number
+          tg_id: number
+          tournament_id: string
+          updated_at?: string
+        }
+        Update: {
+          ads_count?: number
+          final_rank?: number | null
+          points?: number
+          prize_gram?: number
+          referrals_count?: number
+          tg_id?: number
+          tournament_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wall_tournament_entries_tg_id_fkey"
+            columns: ["tg_id"]
+            isOneToOne: false
+            referencedRelation: "wall_users"
+            referencedColumns: ["tg_id"]
+          },
+          {
+            foreignKeyName: "wall_tournament_entries_tournament_id_fkey"
+            columns: ["tournament_id"]
+            isOneToOne: false
+            referencedRelation: "wall_tournaments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wall_tournaments: {
+        Row: {
+          created_at: string
+          ends_at: string
+          id: string
+          prize_pool: number
+          round_number: number
+          settled_at: string | null
+          starts_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          prize_pool?: number
+          round_number: number
+          settled_at?: string | null
+          starts_at?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          prize_pool?: number
+          round_number?: number
+          settled_at?: string | null
+          starts_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
       wall_users: {
         Row: {
           balance: number
@@ -4509,6 +4998,7 @@ export type Database = {
           checkin_streak: number
           created_at: string
           first_name: string
+          gram_balance: number
           language_code: string | null
           last_checkin_at: string | null
           last_seen_at: string
@@ -4516,18 +5006,21 @@ export type Database = {
           notified_slot: string | null
           photo_url: string | null
           ref_rewarded_at: string | null
+          ref_tournament_rewarded_at: string | null
           referrer_id: number | null
           tg_id: number
           total_level: number
           username: string | null
           wallet_address: string | null
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           bot_blocked?: boolean
           checkin_streak?: number
           created_at?: string
           first_name?: string
+          gram_balance?: number
           language_code?: string | null
           last_checkin_at?: string | null
           last_seen_at?: string
@@ -4535,6 +5028,7 @@ export type Database = {
           notified_slot?: string | null
           photo_url?: string | null
           ref_rewarded_at?: string | null
+          ref_tournament_rewarded_at?: string | null
           referrer_id?: number | null
           tg_id: number
           total_level?: number
@@ -4547,6 +5041,7 @@ export type Database = {
           checkin_streak?: number
           created_at?: string
           first_name?: string
+          gram_balance?: number
           language_code?: string | null
           last_checkin_at?: string | null
           last_seen_at?: string
@@ -4554,6 +5049,7 @@ export type Database = {
           notified_slot?: string | null
           photo_url?: string | null
           ref_rewarded_at?: string | null
+          ref_tournament_rewarded_at?: string | null
           referrer_id?: number | null
           tg_id?: number
           total_level?: number
@@ -4570,6 +5066,7 @@ export type Database = {
           last_winner: number | null
           pot: number
         }
+        ComputedFields: never
         Insert: {
           id?: number
           last_win?: number | null
@@ -4595,6 +5092,7 @@ export type Database = {
           status: string
           tg_id: number
         }
+        ComputedFields: never
         Insert: {
           address: string
           amount: number
@@ -4712,7 +5210,7 @@ export type Database = {
         Args: { p_network: string; p_tg: number }
         Returns: string
       }
-      bg_admin_stats: { Args: never; Returns: Json }
+      bg_admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       bg_claim: { Args: { _bonus?: number; _tid: number }; Returns: number }
       bg_credit: {
         Args: { _amount: number; _meta?: Json; _reason: string; _tid: number }
@@ -4795,7 +5293,7 @@ export type Database = {
         Returns: boolean
       }
       talon_claim_post: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           attempts: number
           body: string
@@ -4847,8 +5345,11 @@ export type Database = {
         Args: { p_address: string; p_amount: number; p_player: number }
         Returns: string
       }
-      talon_settle_contests: { Args: never; Returns: number }
-      talon_stats: { Args: never; Returns: Json }
+      talon_settle_contests: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      talon_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       tln_ad_view: { Args: { _tg: number }; Returns: Json }
       tln_checkin: { Args: { _tg: number }; Returns: Json }
       tln_claim: { Args: { _tg: number }; Returns: Json }
@@ -4872,7 +5373,12 @@ export type Database = {
         Returns: Json
       }
       tln_mult: {
-        Args: { p: Database["public"]["Tables"]["tln_players"]["Row"] }
+        Args: {
+          p: Omit<
+            Database["public"]["Tables"]["tln_players"]["Row"],
+            Database["public"]["Tables"]["tln_players"]["ComputedFields"]
+          >
+        }
         Returns: number
       }
       tln_pay_upline: {
@@ -4908,9 +5414,22 @@ export type Database = {
       }
       tln_select_crew: { Args: { _crew: string; _tg: number }; Returns: Json }
       tln_settle_referral_contest: { Args: { _day: string }; Returns: number }
-      tln_stats: { Args: never; Returns: Json }
-      tln_today: { Args: never; Returns: string }
+      tln_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      tln_today: { Args: Record<PropertyKey, never>; Returns: string }
       wall_ad_reward: { Args: { _tg: number }; Returns: number }
+      wall_ad_reward_v2: {
+        Args: { _provider?: string; _tg: number }
+        Returns: number
+      }
+      wall_add_tournament_points: {
+        Args: {
+          _is_ad?: boolean
+          _is_ref?: boolean
+          _points: number
+          _tg: number
+        }
+        Returns: string
+      }
       wall_anime_claim: { Args: { _tg: number }; Returns: number }
       wall_anime_withdraw: {
         Args: { _address: string; _amount: number; _tg: number }
@@ -4926,7 +5445,42 @@ export type Database = {
         Returns: number
       }
       wall_daily_checkin: { Args: { _tg: number }; Returns: Json }
+      wall_energy_load: {
+        Args: { _tg: number }
+        Returns: {
+          created_at: string
+          energy: number
+          regenerated_at: string
+          tg_id: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "wall_energy"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      wall_energy_spend: { Args: { _tg: number }; Returns: undefined }
+      wall_ensure_active_tournament: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       wall_ensure_heroes: { Args: { _tg: number }; Returns: undefined }
+      wall_game_ad: {
+        Args: {
+          _benefit: string
+          _provider: string
+          _request: string
+          _tg: number
+        }
+        Returns: Json
+      }
+      wall_game_collect: { Args: { _tg: number }; Returns: number }
+      wall_game_spin: {
+        Args: { _revenge?: number; _tg: number }
+        Returns: Json
+      }
       wall_hero_cost: {
         Args: { _hero: number; _level: number }
         Returns: number
@@ -4943,7 +5497,7 @@ export type Database = {
       wall_mining_rate: { Args: { _tg: number }; Returns: number }
       wall_nft_pick: { Args: { _r: number }; Returns: number }
       wall_nft_remaining: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cap: number
           design: number
@@ -4968,7 +5522,7 @@ export type Database = {
           losses: number
           plays_used: number
           step: number
-          story: Json
+          story: NonNullable<Json>
           tg_id: number
           updated_at: string
           wins: number
@@ -5001,6 +5555,21 @@ export type Database = {
         Args: { _revenge?: number; _tg: number }
         Returns: Json
       }
+      wall_settle_squad_weeks: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      wall_squad_board: { Args: Record<PropertyKey, never>; Returns: Json }
+      wall_squad_manage: {
+        Args: {
+          _action: string
+          _emblem?: string
+          _name?: string
+          _squad?: string
+          _tg: number
+        }
+        Returns: string
+      }
       wall_start_task: {
         Args: { _task: string; _tg: number }
         Returns: undefined
@@ -5010,9 +5579,10 @@ export type Database = {
         Returns: Json
       }
       wall_story_norm: { Args: { _t: string }; Returns: string }
-      wall_story_today: { Args: never; Returns: number }
+      wall_story_today: { Args: Record<PropertyKey, never>; Returns: number }
       wall_story_use: { Args: { _item: string; _tg: number }; Returns: Json }
       wall_today_gift: { Args: { _amount: number }; Returns: string }
+      wall_tournament_prize: { Args: { _rank: number }; Returns: number }
       wall_upgrade_hero: {
         Args: { _hero: number; _tg: number }
         Returns: number
