@@ -33,4 +33,4 @@ use the editor.
 - Keep generated STONE imagery in asset pointers and reuse the shared mint mark across navigation and balances so branding stays consistent.
 - Use shared reward-image pointers for game artwork across the five screens; global semantic tokens control the reference-inspired theme.
 
-- Mini games live in src/components/games and the /games route; best scores are local-only because they grant no rewards.
+- Mini games (Lumi Flight, 2048) live in src/components/games with pure rules in src/lib/game2048.ts; best scores are local-only because they grant no rewards.

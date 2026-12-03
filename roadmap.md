@@ -37,3 +37,4 @@
 - [x] Add two clean mini games
 - [x] Replace all reward, server and bot welcome images with Lumi glass artwork
 - [ ] Telegram bot key for this project — waiting on the user to enter it
+- [x] Declutter pages, background-free images, real games (Lumi Flight, 2048)
