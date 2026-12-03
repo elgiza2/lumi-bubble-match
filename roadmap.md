@@ -13,7 +13,7 @@
 - [x] Automatically credit the $72 welcome balance once at live prices
 - [x] Replace STONE imagery and shared icons
 - [x] Raise task and referral rewards to $5 and $7
-- [ ] Confirm /start delivery to a real Telegram chat — registration and message tests passed; waiting for user delivery confirmation
+- [x] Confirm /start photo and app button delivery to a real subscribed Telegram chat
 - [x] Run tests and verify the updated app
 - [x] Set each task reward to $5 and each qualified referral reward to $7
 - [x] Update /start message with new image and automatic welcome credit
@@ -36,12 +36,21 @@
 - [x] Full iOS-style clean redesign with animated background
 - [x] Add two clean mini games
 - [x] Replace all reward, server and bot welcome images with Lumi glass artwork
-- [ ] Telegram bot key for this project — waiting on the user to enter it
+- [x] Telegram bot key saved securely and connected
 - [x] Declutter pages, background-free images, real games (Lumi Flight, 2048)
 
-- [ ] Complete connected bot, /start, daily posts, persistent tasks and secure /101 admin
-- [ ] Verify receiving TON address in every payment flow
+- [x] Complete connected bot, /start photo, daily posts, persistent tasks and secure /101 admin
+- [x] Verify receiving TON address in every payment flow without changing it
 
-- [ ] Direct secure bot configuration (no connector), add luma receiving label
+- [x] Direct secure bot configuration (no connector); luma belongs beside the bot token, not the payment address
 
-- [ ] Keep receiving address unchanged; luma is bot configuration label only
+- [x] Keep receiving address unchanged; luma is bot configuration label only
+
+- [x] Update stable production bot, image, menu and wallet manifest links; verify /start photo
+
+- [x] Format and publish first Pengu post with clear spacing and bold headings
+
+- [x] Verify persistent game rewards and mining using a synthetic signed Telegram test account; remove test data
+- [x] Verify admin task creation, editing, deletion and unauthorized access with a temporary test account
+- [ ] Confirm published content pages are publicly reachable: stable production root currently returns Forbidden; latest public deployment needs confirmation
+- [ ] Enable real withdrawals and payment/advertisement verification: requires a payout provider or signing service and verifiable payment/ad confirmations; no client flags grant entitlement

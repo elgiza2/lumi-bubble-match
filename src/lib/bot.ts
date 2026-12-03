@@ -8,7 +8,7 @@ export const COMMUNITY_CHAT = "@lumaeio";
 export const APP_LINK = `https://t.me/${BOT_USERNAME}?startapp`;
 
 /** Public address of the Mini App; image URLs in bot messages resolve against it. */
-export const MINI_APP_URL = "https://ston-currency-compass.lovable.app";
+export const MINI_APP_URL = "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app";
 
 /** Opens the bot chat with the inviter's referral code for /start. */
 export const inviteLink = (userId: number | null) =>

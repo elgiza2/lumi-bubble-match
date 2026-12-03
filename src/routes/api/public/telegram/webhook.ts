@@ -6,14 +6,20 @@
  */
 
 import { createFileRoute } from "@tanstack/react-router";
-import { buildHintMessage, buildStartMessage, parseStartParam, withoutCustomEmoji } from "@/lib/bot-messages";
+import {
+  buildHintMessage,
+  buildStartMessage,
+  parseStartParam,
+  withoutCustomEmoji,
+} from "@/lib/bot-messages";
 import { z } from "zod";
-
-
 
 /** Same derivation the sandbox `setWebhook` call uses, so both sides agree. */
 async function webhookSecret(token: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`telegram-webhook:${token}`));
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`telegram-webhook:${token}`),
+  );
   const binary = Array.from(new Uint8Array(digest), (b) => String.fromCharCode(b)).join("");
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
@@ -30,12 +36,21 @@ async function callTelegram(token: string, method: string, payload: Record<strin
   return telegramCall(method, payload, token);
 }
 
-async function sendWelcome(token: string, chatId: number, firstName: string, referrerId: number | null, userId: number | null) {
+async function sendWelcome(
+  token: string,
+  chatId: number,
+  firstName: string,
+  referrerId: number | null,
+  userId: number | null,
+) {
   const message = buildStartMessage(firstName, referrerId, userId);
   const base = { chat_id: chatId, photo: message.photo, caption: message.text, parse_mode: "HTML" };
 
   try {
-    await callTelegram(token, "sendPhoto", { ...base, reply_markup: { inline_keyboard: message.keyboard } });
+    await callTelegram(token, "sendPhoto", {
+      ...base,
+      reply_markup: { inline_keyboard: message.keyboard },
+    });
   } catch (error) {
     if (!String(error).includes("[400]")) throw error;
     console.error(`${String(error)} — retrying without custom emoji or web app buttons`);
@@ -59,7 +74,13 @@ async function sendWelcome(token: string, chatId: number, firstName: string, ref
 
 const telegramMessage = z.object({
   chat: z.object({ id: z.number().int(), type: z.string().optional() }),
-  from: z.object({ id: z.number().int().positive().optional(), first_name: z.string().max(256).optional(), username: z.string().max(64).optional() }).optional(),
+  from: z
+    .object({
+      id: z.number().int().positive().optional(),
+      first_name: z.string().max(256).optional(),
+      username: z.string().max(64).optional(),
+    })
+    .optional(),
   text: z.string().max(4096).optional(),
 });
 const updateSchema = z.object({
@@ -105,13 +126,20 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         if (/^\/stop\b/i.test(text)) {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           await supabaseAdmin.from("lumi_players").update({ subscribed: false }).eq("id", chatId);
-          await callTelegram(token, "sendMessage", { chat_id: chatId, text: "Daily posts stopped. Send /start to subscribe again." });
+          await callTelegram(token, "sendMessage", {
+            chat_id: chatId,
+            text: "Daily posts stopped. Send /start to subscribe again.",
+          });
           return Response.json({ ok: true });
         }
         const firstName = message?.from?.first_name ?? "";
 
         // Only authenticated private /start updates bind invitations. Repeated deliveries cannot rebind a player.
-        if (message?.chat.type === "private" && message.from?.id === chatId && /^\/start(?:@\w+)?(?:\s|$)/i.test(text)) {
+        if (
+          message?.chat.type === "private" &&
+          message.from?.id === chatId &&
+          /^\/start(?:@\w+)?(?:\s|$)/i.test(text)
+        ) {
           try {
             const { registerTelegramPlayer } = await import("@/lib/referrals.server");
             await registerTelegramPlayer(chatId, firstName, parseStartParam(text));
@@ -119,13 +147,22 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
             await supabaseAdmin.from("lumi_players").update({ subscribed: true }).eq("id", chatId);
           } catch {
             // Non-2xx makes Telegram retry instead of silently losing the invitation.
-            return Response.json({ ok: false, error: "Could not register invitation" }, { status: 503 });
+            return Response.json(
+              { ok: false, error: "Could not register invitation" },
+              { status: 503 },
+            );
           }
         }
 
         if (/^\/(start|help)\b/i.test(text)) {
           try {
-            await sendWelcome(token, chatId, firstName, parseStartParam(text), message?.from?.id ?? null);
+            await sendWelcome(
+              token,
+              chatId,
+              firstName,
+              parseStartParam(text),
+              message?.from?.id ?? null,
+            );
           } catch (error) {
             console.error(String(error));
             return Response.json({ ok: false, delivered: false }, { status: 503 });

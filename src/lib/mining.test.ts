@@ -40,18 +40,48 @@ describe("withdrawal rules", () => {
   });
 
   it("asks for 3 invites after the fee is paid", () => {
-    expect(checkWithdrawal({ balance: 1, feePaid: true, referrals: 2, adsWatched: 0 }).nextStep).toBe("invites");
-    expect(checkWithdrawal({ balance: 1, feePaid: true, referrals: 2, adsWatched: 0 }).allowed).toBe(false);
+    expect(
+      checkWithdrawal({ balance: 1, feePaid: true, referrals: 2, adsWatched: 0 }).nextStep,
+    ).toBe("invites");
+    expect(
+      checkWithdrawal({ balance: 1, feePaid: true, referrals: 2, adsWatched: 0 }).allowed,
+    ).toBe(false);
   });
 
   it("accepts a purchased server instead of referrals", () => {
-    expect(checkWithdrawal({ balance: 0.01, feePaid: true, referrals: 0, adsWatched: 500, purchasedServer: true }).allowed).toBe(true);
-    expect(checkWithdrawal({ balance: 0.01, feePaid: true, referrals: 0, adsWatched: 0, purchasedServer: true }).nextStep).toBe("ads");
-    expect(checkWithdrawal({ balance: 0.01, feePaid: true, referrals: 0, adsWatched: 500, purchasedServer: false }).nextStep).toBe("invites");
+    expect(
+      checkWithdrawal({
+        balance: 0.01,
+        feePaid: true,
+        referrals: 0,
+        adsWatched: 500,
+        purchasedServer: true,
+      }).allowed,
+    ).toBe(true);
+    expect(
+      checkWithdrawal({
+        balance: 0.01,
+        feePaid: true,
+        referrals: 0,
+        adsWatched: 0,
+        purchasedServer: true,
+      }).nextStep,
+    ).toBe("ads");
+    expect(
+      checkWithdrawal({
+        balance: 0.01,
+        feePaid: true,
+        referrals: 0,
+        adsWatched: 500,
+        purchasedServer: false,
+      }).nextStep,
+    ).toBe("invites");
   });
 
   it("a purchased server does not replace the 0.3 GRAM fee", () => {
-    expect(checkWithdrawal({ balance: 1, feePaid: false, referrals: 0, purchasedServer: true }).nextStep).toBe("fee");
+    expect(
+      checkWithdrawal({ balance: 1, feePaid: false, referrals: 0, purchasedServer: true }).nextStep,
+    ).toBe("fee");
   });
 
   it.each(["LUMI", "GRAM"])("allows any positive %s amount after conditions", () => {
@@ -78,20 +108,32 @@ describe("purchased servers", () => {
     expect(SERVERS[1]?.priceTon).toBe(3);
   });
   it("adds 0.5 LUMI per TON per two-hour session", () => {
-    const first = recordServerPurchase(initialMiningState(0), { serverId: "server-1", boc: "wallet-result-1", submittedAt: 0 });
+    const first = recordServerPurchase(initialMiningState(0), {
+      serverId: "server-1",
+      boc: "wallet-result-1",
+      submittedAt: 0,
+    });
     expect(serverSessionReward(first)).toBe(0.5);
     expect(nextSessionReward(first, 0)).toBe(1);
-    const second = recordServerPurchase(initialMiningState(0), { serverId: "server-2", boc: "wallet-result-2", submittedAt: 0 });
+    const second = recordServerPurchase(initialMiningState(0), {
+      serverId: "server-2",
+      boc: "wallet-result-2",
+      submittedAt: 0,
+    });
     expect(serverSessionReward(second)).toBe(1.5);
   });
   it("sends exactly 1 TON to the payment address for the first server", () => {
-    expect(serverPurchaseTx("server-1").messages).toEqual([{ address: PAYMENT_ADDRESS, amount: "1000000000" }]);
+    expect(serverPurchaseTx("server-1").messages).toEqual([
+      { address: PAYMENT_ADDRESS, amount: "1000000000" },
+    ]);
     expect(serverPurchaseTx("server-2").messages[0]?.amount).toBe("3000000000");
     expect(() => serverPurchaseTx("unknown")).toThrow();
   });
   it("does not record cancelled or duplicated purchases", () => {
     const state = initialMiningState(0);
-    expect(recordServerPurchase(state, { serverId: "server-1", boc: "", submittedAt: 0 })).toBe(state);
+    expect(recordServerPurchase(state, { serverId: "server-1", boc: "", submittedAt: 0 })).toBe(
+      state,
+    );
     const purchase = { serverId: "server-1", boc: "wallet-result", submittedAt: 0 };
     const once = recordServerPurchase(state, purchase);
     expect(recordServerPurchase(once, purchase).serverPurchases).toHaveLength(1);
@@ -142,9 +184,23 @@ describe("conversion to GRAM", () => {
     expect(s.gram).toBe(5);
   });
 });
- describe("game rewards", () => {
- it("credits game coins to the balance", () => { const next=creditGameScore(initialMiningState(0),"flight",20,0); expect(next.coins).toBe(1); expect(next.gamesEarnedToday).toBe(1); });
- it("caps game rewards at five per UTC day", () => { const next=creditGameScore(initialMiningState(0),"g2048",10000,0); expect(next.coins).toBe(5); expect(creditGameScore(next,"flight",10,0).coins).toBe(5); expect(creditGameScore(next,"flight",10,86400000).coins).toBe(5.5); });
- it("rejects invalid scores", () => { expect(gameRewardFor("flight",NaN)).toBe(0); expect(gameRewardFor("g2048",-1)).toBe(0); });
- it("retains the exact receiving address", () => { expect(PAYMENT_ADDRESS).toBe("UQCaWjsGzw2hgiU4zP9VrLjcXgKTwN_DKvpV9lyQZoxoN_9C"); });
- });
+describe("game rewards", () => {
+  it("credits game coins to the balance", () => {
+    const next = creditGameScore(initialMiningState(0), "flight", 20, 0);
+    expect(next.coins).toBe(1);
+    expect(next.gamesEarnedToday).toBe(1);
+  });
+  it("caps game rewards at five per UTC day", () => {
+    const next = creditGameScore(initialMiningState(0), "g2048", 10000, 0);
+    expect(next.coins).toBe(5);
+    expect(creditGameScore(next, "flight", 10, 0).coins).toBe(5);
+    expect(creditGameScore(next, "flight", 10, 86400000).coins).toBe(5.5);
+  });
+  it("rejects invalid scores", () => {
+    expect(gameRewardFor("flight", NaN)).toBe(0);
+    expect(gameRewardFor("g2048", -1)).toBe(0);
+  });
+  it("retains the exact receiving address", () => {
+    expect(PAYMENT_ADDRESS).toBe("UQCaWjsGzw2hgiU4zP9VrLjcXgKTwN_DKvpV9lyQZoxoN_9C");
+  });
+});

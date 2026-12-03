@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildHintMessage, buildStartMessage, parseStartParam } from "./bot-messages";
 
-
 /** Pictographs, dingbats and variation selectors: none of these may reach the bot. */
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 
@@ -17,7 +16,9 @@ describe("start message", () => {
   });
 
   it("opens the specified bot Mini App link", () => {
-    expect(buildStartMessage("Omar", null).keyboard[0]?.[0]).toMatchObject({ url: "https://t.me/Limiappbot?startapp" });
+    expect(buildStartMessage("Omar", null).keyboard[0]?.[0]).toMatchObject({
+      url: "https://t.me/Limiappbot?startapp",
+    });
   });
 
   it("has a plain-link fallback if the Mini App button is refused", () => {
@@ -43,7 +44,8 @@ describe("start message", () => {
     }
     const hint = buildHintMessage();
     expect(hint.text).not.toMatch(EMOJI);
-    for (const row of hint.keyboard) for (const button of row) expect(button.text).not.toMatch(EMOJI);
+    for (const row of hint.keyboard)
+      for (const button of row) expect(button.text).not.toMatch(EMOJI);
   });
 });
 

@@ -33,7 +33,7 @@ use the editor.
 - Keep generated STONE imagery in asset pointers and reuse the shared mint mark across navigation and balances so branding stays consistent.
 - Use shared reward-image pointers for game artwork across the five screens; global semantic tokens control the reference-inspired theme.
 
-- Mini games live in src/components/games; best scores are local while reward balances are server-owned and capped by UTC day.
+- Mini games live in src/components/games; best scores are local while reward balances are server-owned, replay-verified, single-use per issued session and capped by UTC day.
 - Telegram identity comes only from signed initData or authenticated webhook deliveries; privileged data stays in server-only helpers.
 - Admin task writes require a database admin role or a freshly verified Telegram community owner; the /101 UI is not an authorization boundary.
 - Bot credentials use encrypted environment secrets; the bot label is separate and never alters the token.

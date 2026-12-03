@@ -5,7 +5,13 @@ const lines = (dir: Dir) => {
   const out: number[][] = [];
   for (let i = 0; i < 4; i++) {
     const row = [0, 1, 2, 3].map((j) =>
-      dir === "left" ? i * 4 + j : dir === "right" ? i * 4 + 3 - j : dir === "up" ? j * 4 + i : (3 - j) * 4 + i,
+      dir === "left"
+        ? i * 4 + j
+        : dir === "right"
+          ? i * 4 + 3 - j
+          : dir === "up"
+            ? j * 4 + i
+            : (3 - j) * 4 + i,
     );
     out.push(row);
   }
@@ -17,11 +23,14 @@ export function move(board: Board, dir: Dir): { board: Board; gained: number; mo
   const next = [...board];
   let gained = 0;
   for (const line of lines(dir)) {
-    const vals = line.map((i) => (board[i] ?? 0)).filter(Boolean);
+    const vals = line.map((i) => board[i] ?? 0).filter(Boolean);
     const merged: number[] = [];
     for (let k = 0; k < vals.length; k++) {
-      if (vals[k] === vals[k + 1]) { merged.push((vals[k] ?? 0) * 2); gained += (vals[k] ?? 0) * 2; k++; }
-      else merged.push((vals[k] ?? 0));
+      if (vals[k] === vals[k + 1]) {
+        merged.push((vals[k] ?? 0) * 2);
+        gained += (vals[k] ?? 0) * 2;
+        k++;
+      } else merged.push(vals[k] ?? 0);
     }
     line.forEach((idx, j) => (next[idx] = merged[j] ?? 0));
   }

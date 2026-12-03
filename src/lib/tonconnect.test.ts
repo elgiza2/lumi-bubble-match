@@ -3,8 +3,12 @@ import { PUBLISHED_APP_ORIGIN, TON_MANIFEST_URL, tonManifestUrl } from "./toncon
 
 describe("wallet manifest", () => {
   it("points wallets at the published site, which answers 200", () => {
-    expect(TON_MANIFEST_URL).toBe("https://ston-currency-compass.lovable.app/tonconnect-manifest.json");
-    expect(PUBLISHED_APP_ORIGIN).toBe("https://ston-currency-compass.lovable.app");
+    expect(TON_MANIFEST_URL).toBe(
+      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app/tonconnect-manifest.json",
+    );
+    expect(PUBLISHED_APP_ORIGIN).toBe(
+      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app",
+    );
     expect(tonManifestUrl()).toBe(TON_MANIFEST_URL);
   });
 
@@ -12,9 +16,15 @@ describe("wallet manifest", () => {
     const original = window.location;
     Object.defineProperty(window, "location", {
       configurable: true,
-      value: { ...original, host: "ston-currency-compass.lovable.app", origin: "https://ston-currency-compass.lovable.app" },
+      value: {
+        ...original,
+        host: "ston-currency-compass.lovable.app",
+        origin: "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app",
+      },
     });
-    expect(tonManifestUrl()).toBe("https://ston-currency-compass.lovable.app/tonconnect-manifest.json");
+    expect(tonManifestUrl()).toBe(
+      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app/tonconnect-manifest.json",
+    );
     Object.defineProperty(window, "location", { configurable: true, value: original });
   });
 

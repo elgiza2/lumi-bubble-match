@@ -12,7 +12,10 @@ export const Route = createFileRoute("/games")({
       { title: "Games — Lumi" },
       { name: "description", content: "Play Lumi Flight and 2048 and earn LUMI from every score." },
       { property: "og:title", content: "Games — Lumi" },
-      { property: "og:description", content: "Play Lumi Flight and 2048 and earn LUMI from every score." },
+      {
+        property: "og:description",
+        content: "Play Lumi Flight and 2048 and earn LUMI from every score.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,11 +31,19 @@ function GamesPage() {
       <UserHeader balance={state.coins} />
       <header className="mb-5" data-enter>
         <h1 className="text-3xl font-bold">Games</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Earn LUMI from every score · today {earned.toFixed(2)} / {GAME_DAILY_CAP} LUMI</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Earn LUMI from every score · today {earned.toFixed(2)} / {GAME_DAILY_CAP} LUMI
+        </p>
       </header>
       <div className="grid gap-4 md:grid-cols-2">
-        <LumiFlight onStart={() => startGame("flight")} onFinish={(score,proof) => rewardGame("flight", score,proof)} />
-        <Game2048 onStart={() => startGame("g2048")} onFinish={(score,proof) => rewardGame("g2048", score,proof)} />
+        <LumiFlight
+          onStart={() => startGame("flight")}
+          onFinish={(score, proof) => rewardGame("flight", score, proof)}
+        />
+        <Game2048
+          onStart={() => startGame("g2048")}
+          onFinish={(score, proof) => rewardGame("g2048", score, proof)}
+        />
       </div>
     </AppScreen>
   );
