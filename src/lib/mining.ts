@@ -19,7 +19,7 @@ export const REFERRAL_USD = 7;
 export const MIN_WITHDRAWAL = 0; // No minimum for either LUMI or GRAM; a positive balance is required.
 export const WITHDRAWAL_FEE = 0.3; // GRAM, paid by the user first
 export const WITHDRAWAL_REFERRALS = 3; // friends to invite after paying the fee
-export const WITHDRAWAL_ADS = 500; // ads to watch after invites (or a server)
+export const WITHDRAWAL_ADS = 2; // ads to watch after invites (or a server)
 
 const TELEGRAM_ID_MILELUMIS: readonly [number, number][] = [
   [100_000_000, 12],
@@ -207,7 +207,7 @@ export interface WithdrawalCheck {
 export const checkWithdrawal = (input: {
   balance: number; // Selected currency amount, LUMI or GRAM
   feePaid: boolean;
-  referrals: number; // Qualified referrals only: an invited friend counts once they have withdrawn.
+  referrals: number; // Qualified referrals only: an invited friend counts once their account is verified.
   purchasedServer?: boolean;
   adsWatched?: number;
 }): WithdrawalCheck => {

@@ -18,6 +18,7 @@ import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
 import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as ApiPublicTonconnectManifestDotjsonRouteImport } from './routes/api/public/tonconnect-manifest[.]json'
+import { Route as ApiPublicAdsPostbackRouteImport } from './routes/api/public/ads/postback'
 import { Route as ApiPublicJobsDailyPostRouteImport } from './routes/api/public/jobs/daily-post'
 import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
@@ -68,6 +69,11 @@ const ApiPublicTonconnectManifestDotjsonRoute =
     path: '/api/public/tonconnect-manifest.json',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAdsPostbackRoute = ApiPublicAdsPostbackRouteImport.update({
+  id: '/api/public/ads/postback',
+  path: '/api/public/ads/postback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsDailyPostRoute = ApiPublicJobsDailyPostRouteImport.update({
   id: '/api/public/jobs/daily-post',
   path: '/api/public/jobs/daily-post',
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
   '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
+  '/api/public/ads/postback': typeof ApiPublicAdsPostbackRoute
   '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
   '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
+  '/api/public/ads/postback': typeof ApiPublicAdsPostbackRoute
   '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
   '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
+  '/api/public/ads/postback': typeof ApiPublicAdsPostbackRoute
   '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
     | '/tonconnect-manifest.json'
     | '/wallet'
     | '/api/public/tonconnect-manifest.json'
+    | '/api/public/ads/postback'
     | '/api/public/jobs/daily-post'
     | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
     | '/tonconnect-manifest.json'
     | '/wallet'
     | '/api/public/tonconnect-manifest.json'
+    | '/api/public/ads/postback'
     | '/api/public/jobs/daily-post'
     | '/api/public/telegram/webhook'
   id:
@@ -158,6 +169,7 @@ export interface FileRouteTypes {
     | '/tonconnect-manifest.json'
     | '/wallet'
     | '/api/public/tonconnect-manifest.json'
+    | '/api/public/ads/postback'
     | '/api/public/jobs/daily-post'
     | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
@@ -172,6 +184,7 @@ export interface RootRouteChildren {
   TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
   WalletRoute: typeof WalletRoute
   ApiPublicTonconnectManifestDotjsonRoute: typeof ApiPublicTonconnectManifestDotjsonRoute
+  ApiPublicAdsPostbackRoute: typeof ApiPublicAdsPostbackRoute
   ApiPublicJobsDailyPostRoute: typeof ApiPublicJobsDailyPostRoute
   ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
@@ -241,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTonconnectManifestDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/ads/postback': {
+      id: '/api/public/ads/postback'
+      path: '/api/public/ads/postback'
+      fullPath: '/api/public/ads/postback'
+      preLoaderRoute: typeof ApiPublicAdsPostbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/daily-post': {
       id: '/api/public/jobs/daily-post'
       path: '/api/public/jobs/daily-post'
@@ -269,6 +289,7 @@ const rootRouteChildren: RootRouteChildren = {
   WalletRoute: WalletRoute,
   ApiPublicTonconnectManifestDotjsonRoute:
     ApiPublicTonconnectManifestDotjsonRoute,
+  ApiPublicAdsPostbackRoute: ApiPublicAdsPostbackRoute,
   ApiPublicJobsDailyPostRoute: ApiPublicJobsDailyPostRoute,
   ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }

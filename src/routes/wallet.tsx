@@ -18,6 +18,7 @@ import { AppScreen } from "@/components/gram/AppScreen";
 import { GramMark } from "@/components/gram/GramMark";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
+import { useAds } from "@/hooks/use-ads";
 import { useMining } from "@/hooks/use-mining";
 import { useReferrals } from "@/hooks/use-referrals";
 import { formatUsd, pricesQuery, usePrices } from "@/lib/gram-price";
@@ -56,8 +57,9 @@ export const Route = createFileRoute("/wallet")({
 
 function WalletPage() {
   const prices = usePrices(Route.useLoaderData());
-  const { state, convert, markFeePaid, watchAd } = useMining();
+  const { state, convert, markFeePaid } = useMining();
   const referrals = useReferrals();
+  const ads = useAds("wallet-verification");
   const [tonConnectUI] = useTonConnectUI();
   const address = useTonAddress();
   const [sheet, setSheet] = useState<"convert" | "withdraw" | null>(null);
@@ -202,14 +204,7 @@ function WalletPage() {
         feePaid={state.feePaid}
         referrals={referrals.data?.qualified ?? 0}
         adsWatched={state.adsWatched}
-        onWatchAd={async () => {
-          const show = (window as unknown as Record<string, (() => Promise<void>) | undefined>)[
-            "show_12137490"
-          ];
-          if (!show) throw new Error("ads unavailable");
-          await show();
-          watchAd();
-        }}
+        onWatchAd={ads.showAd}
         purchasedServer={state.serverPurchases.length > 0}
         address={address}
         onConnect={connectForWithdrawal}
@@ -540,7 +535,7 @@ function WithdrawSheet({
         <StepBody
           icon={<Users className="h-5 w-5" />}
           title={`Invite ${WITHDRAWAL_REFERRALS} friends or buy an NFT`}
-          text="Complete this before the ads step. A friend counts after they withdraw."
+          text="Complete this before the ads step. A friend counts after their account is verified."
         >
           <div className="mt-4 rounded-2xl bg-secondary/60 p-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">

@@ -20,7 +20,7 @@ export const adminOverview = createServerFn({ method: "POST" })
     const { requireLumiAdmin } = await import("./lumi-admin.server");
     await requireLumiAdmin(data.initData);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const [players, tasks, games, payments, posts] = await Promise.all([
+    const [players, tasks, games, payments, posts, pendingAccounts, ads] = await Promise.all([
       supabaseAdmin.from("lumi_players").select("id", { count: "exact", head: true }),
       supabaseAdmin.from("lumi_tasks").select("*").order("created_at").limit(200),
       supabaseAdmin
@@ -35,16 +35,21 @@ export const adminOverview = createServerFn({ method: "POST" })
         .from("lumi_post_deliveries")
         .select("id:chat_id", { count: "exact", head: true })
         .eq("status", "sent"),
+      supabaseAdmin.from("lumi_players").select("id,first_name,created_at").is("verified_at",null).order("created_at").limit(100),
+      supabaseAdmin.from("lumi_ad_views").select("id",{count:"exact",head:true}).not("completed_at","is",null),
     ]);
-    if ([players, tasks, games, payments, posts].some((result) => result.error))
+    if ([players, tasks, games, payments, posts, pendingAccounts, ads].some((result) => result.error))
       throw new Error("Could not load admin statistics.");
     return {
       tasks: tasks.data ?? [],
+      pendingAccounts:pendingAccounts.data ?? [],
+      adsConfigured:Boolean(process.env["MONETAG_POSTBACK_SECRET"]),
       stats: {
         players: players.count ?? 0,
         games: games.count ?? 0,
         pendingPayments: payments.count ?? 0,
         posts: posts.count ?? 0,
+        ads:ads.count ?? 0,
       },
       botLabel: process.env["TELEGRAM_BOT_LABEL"] ?? "luma",
       botConfigured: Boolean(process.env["TELEGRAM_BOT_TOKEN"]),
@@ -78,3 +83,10 @@ export const publishDailyPost = createServerFn({ method: "POST" })
     const { sendDailyPosts } = await import("./lumi-bot.server");
     return sendDailyPosts(data.launch);
   });
+
+export const verifyAdminAccount=createServerFn({method:"POST"}).inputValidator(identity.extend({playerId:z.number().int().positive().max(Number.MAX_SAFE_INTEGER)})).handler(async({data})=>{
+  const {requireLumiAdmin}=await import("./lumi-admin.server");await requireLumiAdmin(data.initData);
+  const {supabaseAdmin}=await import("@/integrations/supabase/client.server");
+  const {error}=await supabaseAdmin.from("lumi_players").update({verified_at:new Date().toISOString()}).eq("id",data.playerId).is("verified_at",null);
+  if(error)throw new Error("Could not verify account.");return {ok:true};
+});

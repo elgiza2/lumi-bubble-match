@@ -1,5 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { AdAction } from "./AdAction";
+import type { AdPlacement } from "@/lib/ads";
 import { useReferrals } from "@/hooks/use-referrals";
 
 export function AppScreen({ children, home = false }: { children: ReactNode; home?: boolean }) {
@@ -7,6 +9,8 @@ export function AppScreen({ children, home = false }: { children: ReactNode; hom
   const screen = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const location = useLocation();
+  const placement = location.pathname === "/" ? "home" : location.pathname.slice(1);
+  const showAd = ["home","tasks","games","refer","servers","wallet"].includes(placement);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const pageAnim = content.current?.animate(
@@ -44,7 +48,7 @@ export function AppScreen({ children, home = false }: { children: ReactNode; hom
         </filter>
       </svg>
       <main className="stone-main">
-        <div ref={content} className="relative z-10">{children}</div>
+        <div ref={content} className="relative z-10">{children}{showAd && <AdAction placement={placement as AdPlacement} />}</div>
       </main>
     </div>
   );

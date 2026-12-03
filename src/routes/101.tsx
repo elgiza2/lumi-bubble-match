@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getWebApp } from "@/lib/telegram";
 import {
   adminOverview,
+  verifyAdminAccount,
   saveAdminTask,
   deleteAdminTask,
   publishDailyPost,
@@ -40,7 +41,8 @@ function AdminPage() {
   const overview = useServerFn(adminOverview),
     save = useServerFn(saveAdminTask),
     remove = useServerFn(deleteAdminTask),
-    post = useServerFn(publishDailyPost);
+    post = useServerFn(publishDailyPost),
+    verifyAccount=useServerFn(verifyAdminAccount);
   useEffect(() => {
     setInitData(getWebApp()?.initData ?? "");
     void supabase.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
@@ -150,6 +152,7 @@ function AdminPage() {
               { label: "Games played", value: query.data.stats.games },
               { label: "Pending payments", value: query.data.stats.pendingPayments },
               { label: "Posts delivered", value: query.data.stats.posts },
+              { label: "Confirmed ads", value: query.data.stats.ads },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="text-xs text-muted-foreground">{stat.label}</p>
@@ -181,6 +184,11 @@ function AdminPage() {
               <Send /> Publish post
             </Button>
           </div>
+          <section className="border-y border-border py-5 mb-6">
+            <h2 className="text-xl font-bold">Account verification</h2>
+            <ul className="divide-y divide-border">{query.data.pendingAccounts.map(player=><li key={player.id} className="flex items-center justify-between gap-3 py-3"><div className="min-w-0"><p className="truncate text-sm font-semibold">{player.first_name}</p><p className="text-xs text-muted-foreground">{player.id}</p></div><Button variant="outline" disabled={busy} onClick={async()=>{if(!window.confirm(`Confirm account verification for ${player.first_name}?`))return;setBusy(true);try{await verifyAccount({data:{initData,playerId:player.id}});await refresh();toast.success("Account verified.");}catch(error){toast.error(error instanceof Error?error.message:"Could not verify account.");}finally{setBusy(false);}}}><ShieldCheck/>Verify</Button></li>)}</ul>
+            <p className="mt-4 text-sm text-muted-foreground">Ad confirmation · {query.data.adsConfigured?"configured":"Monetag postback setup required"}</p>
+          </section>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-xl font-bold">Tasks</h2>
             <Button

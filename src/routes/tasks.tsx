@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { GramMark } from "@/components/gram/GramMark";
+import { AdAction } from "@/components/gram/AdAction";
 import { UserHeader } from "@/components/gram/UserHeader";
 import { useMining } from "@/hooks/use-mining";
 import { pricesQuery, usePrices } from "@/lib/gram-price";
@@ -62,6 +63,7 @@ function TasksPage() {
         </div>
       </section>
 
+      <section className="mb-5" aria-label="Ad tasks"><AdAction placement="tasks" taskNumber={1} completed={state.adsWatched>=1} /><AdAction placement="tasks" taskNumber={2} completed={state.adsWatched>=2} /></section>
       <ul className="flex flex-col gap-4" data-enter>
         {TASKS.map((task) => (
           <TaskCard

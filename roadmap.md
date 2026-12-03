@@ -59,3 +59,6 @@
 
 - [x] Add public TON metadata endpoint and accessible icon; verify local manifest and icon return 200 and wallet chooser opens
 - [ ] Verify phone wallet pairing after publishing the latest endpoint: external dev endpoint was still on older deployment when checked
+
+- [ ] Replace ad SDK with zone 12414832, add ad actions across screens and ad tasks
+- [ ] Require exactly two completed ads; qualify referrals on account verification, not withdrawal

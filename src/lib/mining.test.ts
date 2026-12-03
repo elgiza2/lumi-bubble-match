@@ -25,7 +25,7 @@ import {
 } from "./mining";
 import { PAYMENT_ADDRESS, serverPurchaseTx } from "./payments";
 
-const ready = { balance: 1, feePaid: true, referrals: 3, adsWatched: 500 };
+const ready = { balance: 1, feePaid: true, referrals: 3, adsWatched: 2 };
 
 describe("withdrawal rules", () => {
   it("uses LUMI as the coin symbol and retains withdrawal rules", () => {
@@ -54,7 +54,7 @@ describe("withdrawal rules", () => {
         balance: 0.01,
         feePaid: true,
         referrals: 0,
-        adsWatched: 500,
+        adsWatched: 2,
         purchasedServer: true,
       }).allowed,
     ).toBe(true);
@@ -72,7 +72,7 @@ describe("withdrawal rules", () => {
         balance: 0.01,
         feePaid: true,
         referrals: 0,
-        adsWatched: 500,
+        adsWatched: 2,
         purchasedServer: false,
       }).nextStep,
     ).toBe("invites");
@@ -93,9 +93,9 @@ describe("withdrawal rules", () => {
 });
 
 describe("ads condition", () => {
-  it("requires invites before 500 ads after the fee", () => {
+  it("requires invites before two ads after the fee", () => {
     expect(checkWithdrawal({ ...ready, referrals: 0, adsWatched: 0 }).nextStep).toBe("invites");
-    expect(checkWithdrawal({ ...ready, adsWatched: 499 }).nextStep).toBe("ads");
+    expect(checkWithdrawal({ ...ready, adsWatched: 1 }).nextStep).toBe("ads");
     expect(checkWithdrawal({ ...ready, feePaid: false, adsWatched: 0 }).nextStep).toBe("fee");
   });
 });
@@ -204,3 +204,5 @@ describe("game rewards", () => {
     expect(PAYMENT_ADDRESS).toBe("UQCaWjsGzw2hgiU4zP9VrLjcXgKTwN_DKvpV9lyQZoxoN_9C");
   });
 });
+
+it("requires exactly two ads for withdrawal",()=>{expect(checkWithdrawal({...ready,adsWatched:1}).allowed).toBe(false);expect(checkWithdrawal({...ready,adsWatched:2}).allowed).toBe(true);});

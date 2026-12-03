@@ -117,7 +117,7 @@ function ReferPage() {
         <h2 className="text-base font-bold">Recent friends · {referrals.data.total}</h2>
         <ul className="mt-3 divide-y divide-border">{referrals.data.friends.map((friend, index) => <li key={`${friend.joinedAt}-${index}`} className="flex items-center justify-between gap-3 py-3 text-sm">
           <span className="min-w-0 break-words">{friend.name || "Telegram friend"}</span>
-          <span className={`flex shrink-0 items-center gap-1 ${friend.qualified ? "text-success" : "text-muted-foreground"}`}>{friend.qualified ? <Check className="h-4 w-4" /> : <Clock className="h-4 w-4" />}{friend.qualified ? "Qualified" : "Pending withdrawal"}</span>
+          <span className={`flex shrink-0 items-center gap-1 ${friend.qualified ? "text-success" : "text-muted-foreground"}`}>{friend.qualified ? <Check className="h-4 w-4" /> : <Clock className="h-4 w-4" />}{friend.qualified ? "Qualified" : "Pending verification"}</span>
         </li>)}</ul>
       </section>}
 

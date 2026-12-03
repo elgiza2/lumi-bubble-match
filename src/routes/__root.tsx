@@ -122,7 +122,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script src="//libtl.com/sdk.js" data-zone="12137490" data-sdk="show_12137490" />
+        <script src="//libtl.com/sdk.js" data-zone="12414832" data-sdk="show_12414832" />
       </head>
       <body>
         {children}

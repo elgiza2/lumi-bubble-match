@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      lumi_ad_views: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          placement: string
+          player_id: number
+          zone_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          placement: string
+          player_id: number
+          zone_id?: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          placement?: string
+          player_id?: number
+          zone_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumi_ad_views_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lumi_game_runs: {
         Row: {
           finished_at: string | null
@@ -97,6 +133,7 @@ export type Database = {
           referrer_id: number | null
           state: NonNullable<Json>
           subscribed: boolean
+          verified_at: string | null
           version: number
         }
         ComputedFields: never
@@ -107,6 +144,7 @@ export type Database = {
           referrer_id?: number | null
           state?: NonNullable<Json>
           subscribed?: boolean
+          verified_at?: string | null
           version?: number
         }
         Update: {
@@ -116,6 +154,7 @@ export type Database = {
           referrer_id?: number | null
           state?: NonNullable<Json>
           subscribed?: boolean
+          verified_at?: string | null
           version?: number
         }
         Relationships: [
@@ -149,6 +188,43 @@ export type Database = {
           status?: string
         }
         Relationships: []
+      }
+      lumi_referral_rewards: {
+        Row: {
+          coins: number
+          created_at: string
+          referred_id: number
+          referrer_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          coins: number
+          created_at?: string
+          referred_id: number
+          referrer_id: number
+        }
+        Update: {
+          coins?: number
+          created_at?: string
+          referred_id?: number
+          referrer_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumi_referral_rewards_referred_id_fkey"
+            columns: ["referred_id"]
+            isOneToOne: true
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lumi_referral_rewards_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       lumi_tasks: {
         Row: {
@@ -223,6 +299,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      lumi_confirm_ad: { Args: { p_view: string }; Returns: boolean }
+      lumi_credit_referrals: {
+        Args: { p_coin_price: number; p_referrer: number }
+        Returns: number
+      }
       lumi_finish_game: {
         Args: {
           p_id: number
