@@ -41,3 +41,5 @@ use the editor.
 
 - Telegram welcome photos upload JPEG bytes and fail retryably instead of substituting text, so gated image URLs cannot silently remove the requested photo.
 - TON wallet metadata uses a public API manifest and public asset pointer icon; preview connections use the stable dev API because regular pages may be hosting-gated.
+- Query data for mining, tasks, prices and referrals is mirrored to localStorage (src/lib/query-cache.ts) so pages paint instantly; the server stays the source of truth and refreshes it.
+- The background video and noise filter render once in __root, never per page, so navigation doesn't reload them.

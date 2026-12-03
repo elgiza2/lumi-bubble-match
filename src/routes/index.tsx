@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Gift, Users, Wallet, Zap } from "lucide-react";
+import { ArrowUpRight, Gift, Users, Zap } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
-import { GramCoin } from "@/components/gram/GramCoin";
+import { GramIcon } from "@/components/gram/GramIcon";
+import penguinsHero from "@/assets/pengu/home-penguins.webp.asset.json";
 import { UserHeader } from "@/components/gram/UserHeader";
 import { Button } from "@/components/ui/button";
 import { useMining } from "@/hooks/use-mining";
@@ -35,112 +36,66 @@ function HomePage() {
   const remainingMs = mining ? Math.max(0, SESSION_MS - (now - (state.sessionStartedAt ?? now))) : 0;
   const dailyCap = dailyMiningCap(state);
   const ringRatio = Math.min(1, Math.max(0, mining ? progress : minedToday / dailyCap));
-  const ringCircumference = 2 * Math.PI * 84;
   const onMainButton = () => { haptic("medium"); if (done) claim(); else if (!mining) start(); };
 
   return <AppScreen home>
     <UserHeader balance={state.coins} />
-    <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
-      <div className="stone-home-console p-5 sm:p-7" data-enter>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 inline-flex px-0 py-1 text-[11px] font-semibold text-foreground">
-            <span className={`h-2 w-2 rounded-full ${mining ? "bg-primary animate-live" : "bg-muted-foreground"}`} />
-            {done ? "Session complete" : mining ? `Active · ${formatRemaining(remainingMs)}` : "Console ready"}
-          </span>
-          <a href={GRAM_SWAP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 px-0 py-1 text-[11px] font-semibold text-success transition hover:border-success/40">
-            <span className="h-1.5 w-1.5 rounded-full bg-success animate-live" />
-            1 {COIN_SYMBOL} = {prices.coin != null ? formatUsd(prices.coin) : "$—"}
-            <ArrowUpRight className="h-3 w-3" />
-          </a>
-        </div>
-
-        <div className="mt-6 flex flex-col items-center text-center">
-          <div className="relative flex h-44 w-44 items-center justify-center sm:h-48 sm:w-48">
-            <svg viewBox="0 0 184 184" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
-              <circle cx="92" cy="92" r="84" fill="none" stroke="currentColor" strokeWidth="6" className="text-secondary" />
-              <circle
-                cx="92"
-                cy="92"
-                r="84"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray={ringCircumference}
-                strokeDashoffset={ringCircumference * (1 - ringRatio)}
-                className="text-primary transition-[stroke-dashoffset] duration-700"
-              />
-            </svg>
-            <div className="w-32 sm:w-36">
-              <GramCoin active={mining && !done} />
-            </div>
-          </div>
-
-          <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Total Balance</p>
-          <h1 className="mt-1 font-display text-4xl font-bold tracking-tight tabular-nums sm:text-5xl">
+    <section className="mx-auto flex max-w-xl flex-col gap-4">
+      <div className="relative overflow-hidden rounded-[28px] border border-border" data-enter>
+        <img src={penguinsHero.url} alt="Lumi penguins holding a LUMI coin" width={1792} height={1008} className="aspect-[16/9] w-full object-cover" />
+        <div className="bg-card/70 px-5 py-4 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Total Balance</p>
+          <h1 className="mt-1 font-display text-4xl font-bold tracking-tight tabular-nums">
             {liveCoins.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: mining ? 5 : 3 })}{" "}
             <span className="text-symbol-gradient">{COIN_SYMBOL}</span>
           </h1>
-          <p className="mt-1 font-display text-sm font-semibold text-success tabular-nums">
-            ≈ {usd != null ? formatUsd(usd) : "$—"} USD
-          </p>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1">
-          <Button
-            onClick={onMainButton}
-            disabled={mining && !done}
-            className="h-13 rounded-xl bg-peach-gradient font-display text-base font-bold text-primary-foreground shadow-peach transition active:scale-[0.98]"
-          >
-            {done ? <Gift className="h-5 w-5" /> : <Zap className="h-5 w-5" />}
-            {done ? `Claim ${reward} ${COIN_SYMBOL}` : mining ? `Mining · ${formatRemaining(remainingMs)}` : reward > 0 ? "Start mining" : "Daily limit reached"}
-          </Button>
-        </div>
-
-        <div className="mt-6 grid grid-cols-3 gap-2 text-center">
-          <div>
-            <p className="font-display text-lg font-bold tabular-nums text-foreground">{reward}</p>
-            <p className="text-[11px] text-muted-foreground">{COIN_SYMBOL} / 2h</p>
-          </div>
-          <div>
-            <p className="font-display text-lg font-bold tabular-nums text-foreground">{minedToday}<span className="text-xs font-normal text-muted-foreground">/{dailyCap}</span></p>
-            <p className="text-[11px] text-muted-foreground">Today</p>
-          </div>
-          <div>
-            <p className="font-display text-lg font-bold tabular-nums text-primary">{state.serverPurchases.length.toString().padStart(2, "0")}</p>
-            <p className="text-[11px] text-muted-foreground">NFTs</p>
-          </div>
+          <p className="text-sm font-semibold text-success tabular-nums">≈ {usd != null ? formatUsd(usd) : "$—"}</p>
         </div>
       </div>
 
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-3" data-enter>
-          <Link to="/wallet" className="stone-surface flex flex-col justify-between gap-3 p-4 transition hover:border-primary/45">
-            <div className="flex items-center justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                <Wallet className="h-4 w-4" />
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-            </div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Withdrawable</p>
-              <p className="mt-0.5 font-display text-lg font-bold tabular-nums">{state.gram.toFixed(3)} <span className="text-xs font-semibold text-primary">GRAM</span></p>
-            </div>
-          </Link>
-          <Link to="/refer" className="stone-surface flex flex-col justify-between gap-3 p-4 transition hover:border-primary/45">
-            <div className="flex items-center justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 text-accent">
-                <Users className="h-4 w-4" />
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-            </div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Invite Bonus</p>
-              <p className="mt-0.5 font-display text-lg font-bold text-accent">+${REFERRAL_USD} <span className="text-xs font-normal text-muted-foreground">/ friend</span></p>
-            </div>
-          </Link>
+      <div className="stone-surface p-4" data-enter>
+        <div className="flex items-center justify-between text-xs font-semibold">
+          <span className="inline-flex items-center gap-2">
+            <span className={`h-2 w-2 rounded-full ${mining ? "bg-primary animate-live" : "bg-muted-foreground"}`} />
+            {done ? "Session complete" : mining ? `Mining · ${formatRemaining(remainingMs)}` : "Ready to mine"}
+          </span>
+          <a href={GRAM_SWAP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-success">
+            1 {COIN_SYMBOL} = {prices.coin != null ? formatUsd(prices.coin) : "$—"} <ArrowUpRight className="h-3 w-3" />
+          </a>
         </div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary">
+          <div className="h-full rounded-full bg-peach-gradient transition-all duration-700" style={{ width: `${ringRatio * 100}%` }} />
+        </div>
+        <div className="mt-3 grid grid-cols-3 text-center">
+          <div><p className="font-display text-base font-bold tabular-nums">{reward}</p><p className="text-[11px] text-muted-foreground">{COIN_SYMBOL} / 2h</p></div>
+          <div><p className="font-display text-base font-bold tabular-nums">{minedToday}<span className="text-xs font-normal text-muted-foreground">/{dailyCap}</span></p><p className="text-[11px] text-muted-foreground">Today</p></div>
+          <div><p className="font-display text-base font-bold tabular-nums text-primary">{state.serverPurchases.length}</p><p className="text-[11px] text-muted-foreground">NFTs</p></div>
+        </div>
+        <Button
+          onClick={onMainButton}
+          disabled={mining && !done}
+          className="mt-4 h-13 w-full rounded-2xl bg-peach-gradient font-display text-base font-bold text-primary-foreground shadow-peach transition active:scale-[0.98]"
+        >
+          {done ? <Gift className="h-5 w-5" /> : <Zap className="h-5 w-5" />}
+          {done ? `Claim ${reward} ${COIN_SYMBOL}` : mining ? `Mining · ${formatRemaining(remainingMs)}` : reward > 0 ? "Start mining" : "Daily limit reached"}
+        </Button>
+      </div>
 
+      <div className="grid grid-cols-2 gap-3" data-enter>
+        <Link to="/wallet" className="stone-surface flex items-center gap-3 p-3.5">
+          <GramIcon className="h-10 w-10" />
+          <span className="min-w-0">
+            <span className="block text-[11px] text-muted-foreground">Withdrawable</span>
+            <span className="block truncate font-display text-base font-bold tabular-nums">{state.gram.toFixed(3)} GRAM</span>
+          </span>
+        </Link>
+        <Link to="/refer" className="stone-surface flex items-center gap-3 p-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent"><Users className="h-5 w-5" /></span>
+          <span className="min-w-0">
+            <span className="block text-[11px] text-muted-foreground">Invite bonus</span>
+            <span className="block truncate font-display text-base font-bold text-accent">+${REFERRAL_USD} / friend</span>
+          </span>
+        </Link>
       </div>
     </section>
   </AppScreen>;

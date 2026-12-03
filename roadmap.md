@@ -64,3 +64,5 @@
 - [ ] Require exactly two completed ads; qualify referrals on account verification, not withdrawal
 - Verification fee 0.22 GRAM, min withdrawal 150, new withdraw sheet, real GRAM icon
 - Withdraw sheet: one step at a time; 150 minimum LUMI only, shown last
+- Home redesign + new penguin images (home, refer, tasks); games = two image cards; new withdraw currency picker
+- Instant navigation: cache data locally, preload images, keep background/glass

@@ -12,6 +12,7 @@ import { COIN_SYMBOL, TASK_USD, usdToCoins } from "@/lib/mining";
 import { type GramTask } from "@/lib/tasks";
 import { useTasks } from "@/hooks/use-tasks";
 import { rewardImages } from "@/lib/reward-images";
+import tasksArt from "@/assets/pengu/tasks-penguin.webp.asset.json";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 
 export const Route = createFileRoute("/tasks")({
@@ -42,6 +43,7 @@ function TasksPage() {
     <AppScreen>
       <UserHeader balance={state.coins} />
 
+      <img src={tasksArt.url} alt="Penguin with a task checklist" width={1200} height={675} className="mb-4 aspect-[16/9] w-full rounded-[28px] border border-border object-cover" data-enter />
       <section className="stone-surface mb-5 p-5" data-enter>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

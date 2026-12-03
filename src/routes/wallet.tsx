@@ -451,19 +451,32 @@ function WithdrawSheet({
 
   return (
     <Sheet open={open} onClose={onClose} title="Withdraw">
-      <div className="mt-4 grid grid-cols-2 gap-1 rounded-full bg-secondary/60 p-1" role="group" aria-label="Withdrawal currency">
-        {(["GRAM", "LUMI"] as const).map((id) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={id === asset}
-            onClick={() => onAssetChange(id)}
-            className={`flex h-10 items-center justify-center gap-2 rounded-full font-display text-sm font-bold transition ${id === asset ? "bg-foreground text-background" : "text-muted-foreground"}`}
-          >
-            {id === "GRAM" ? <GramIcon className="h-5 w-5" /> : <img src={rewardImages.coin.url} alt="" className="h-5 w-5 object-contain" />}
-            {id}
-          </button>
-        ))}
+      <div className="mt-4 space-y-2" role="radiogroup" aria-label="Withdrawal currency">
+        {([
+          { id: "GRAM" as const, balance: gramBalance.toFixed(3), icon: <GramIcon className="h-10 w-10" /> },
+          { id: "LUMI" as const, balance: stonBalance.toFixed(2), icon: <img src={rewardImages.coin.url} alt="" className="h-10 w-10 object-contain" /> },
+        ]).map((item) => {
+          const active = item.id === asset;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => onAssetChange(item.id)}
+              className={`grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border p-3 text-left transition ${active ? "border-primary bg-primary/10" : "border-border bg-card/60"}`}
+            >
+              {item.icon}
+              <span className="min-w-0">
+                <span className="block font-display text-sm font-bold">{item.id}</span>
+                <span className="block truncate text-xs text-muted-foreground tabular-nums">Balance {item.balance}</span>
+              </span>
+              <span className={`flex h-6 w-6 items-center justify-center rounded-full border-2 ${active ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/40"}`}>
+                {active && <Check className="h-3.5 w-3.5" />}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="mt-5 text-center">

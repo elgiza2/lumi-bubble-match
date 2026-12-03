@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { persistQueries } from "@/lib/query-cache";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
@@ -135,6 +136,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => initTelegramFullscreen(), []);
+  useEffect(() => persistQueries(queryClient), [queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
