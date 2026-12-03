@@ -38,3 +38,6 @@ use the editor.
 - Admin task writes require a database admin role or a freshly verified Telegram community owner; the /101 UI is not an authorization boundary.
 - Bot credentials use encrypted environment secrets; the bot label is separate and never alters the token.
 - Wallet submissions are pending payments, not verified ownership or withdrawal eligibility.
+
+- Telegram welcome photos upload JPEG bytes and fail retryably instead of substituting text, so gated image URLs cannot silently remove the requested photo.
+- TON wallet metadata uses a public API manifest and public asset pointer icon; preview connections use the stable dev API because regular pages may be hosting-gated.

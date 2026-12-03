@@ -17,6 +17,7 @@ import { Route as ServersRouteImport } from './routes/servers'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
 import { Route as WalletRouteImport } from './routes/wallet'
+import { Route as ApiPublicTonconnectManifestDotjsonRouteImport } from './routes/api/public/tonconnect-manifest[.]json'
 import { Route as ApiPublicJobsDailyPostRouteImport } from './routes/api/public/jobs/daily-post'
 import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
@@ -61,6 +62,12 @@ const WalletRoute = WalletRouteImport.update({
   path: '/wallet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTonconnectManifestDotjsonRoute =
+  ApiPublicTonconnectManifestDotjsonRouteImport.update({
+    id: '/api/public/tonconnect-manifest.json',
+    path: '/api/public/tonconnect-manifest.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicJobsDailyPostRoute = ApiPublicJobsDailyPostRouteImport.update({
   id: '/api/public/jobs/daily-post',
   path: '/api/public/jobs/daily-post',
@@ -82,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
   '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -94,6 +102,7 @@ export interface FileRoutesByTo {
   '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
   '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -107,6 +116,7 @@ export interface FileRoutesById {
   '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
   '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/tonconnect-manifest.json'
     | '/wallet'
+    | '/api/public/tonconnect-manifest.json'
     | '/api/public/jobs/daily-post'
     | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/tonconnect-manifest.json'
     | '/wallet'
+    | '/api/public/tonconnect-manifest.json'
     | '/api/public/jobs/daily-post'
     | '/api/public/telegram/webhook'
   id:
@@ -145,6 +157,7 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/tonconnect-manifest.json'
     | '/wallet'
+    | '/api/public/tonconnect-manifest.json'
     | '/api/public/jobs/daily-post'
     | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
@@ -158,6 +171,7 @@ export interface RootRouteChildren {
   TasksRoute: typeof TasksRoute
   TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
   WalletRoute: typeof WalletRoute
+  ApiPublicTonconnectManifestDotjsonRoute: typeof ApiPublicTonconnectManifestDotjsonRoute
   ApiPublicJobsDailyPostRoute: typeof ApiPublicJobsDailyPostRoute
   ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
@@ -220,6 +234,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WalletRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/tonconnect-manifest.json': {
+      id: '/api/public/tonconnect-manifest.json'
+      path: '/api/public/tonconnect-manifest.json'
+      fullPath: '/api/public/tonconnect-manifest.json'
+      preLoaderRoute: typeof ApiPublicTonconnectManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/daily-post': {
       id: '/api/public/jobs/daily-post'
       path: '/api/public/jobs/daily-post'
@@ -246,6 +267,8 @@ const rootRouteChildren: RootRouteChildren = {
   TasksRoute: TasksRoute,
   TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
   WalletRoute: WalletRoute,
+  ApiPublicTonconnectManifestDotjsonRoute:
+    ApiPublicTonconnectManifestDotjsonRoute,
   ApiPublicJobsDailyPostRoute: ApiPublicJobsDailyPostRoute,
   ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }

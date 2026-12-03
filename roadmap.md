@@ -54,3 +54,8 @@
 - [x] Verify admin task creation, editing, deletion and unauthorized access with a temporary test account
 - [ ] Confirm published content pages are publicly reachable: stable production root currently returns Forbidden; latest public deployment needs confirmation
 - [ ] Enable real withdrawals and payment/advertisement verification: requires a payout provider or signing service and verifiable payment/ad confirmations; no client flags grant entitlement
+
+- [x] Upload /start Pengu JPEG bytes directly, remove text-only fallback, verify photo delivery to a real subscriber
+
+- [x] Add public TON metadata endpoint and accessible icon; verify local manifest and icon return 200 and wallet chooser opens
+- [ ] Verify phone wallet pairing after publishing the latest endpoint: external dev endpoint was still on older deployment when checked

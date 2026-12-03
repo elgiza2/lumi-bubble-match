@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { PUBLISHED_APP_ORIGIN, TON_MANIFEST_URL, tonManifestUrl } from "./tonconnect";
 
 describe("wallet manifest", () => {
-  it("points wallets at the published site, which answers 200", () => {
+  it("uses the public API manifest for preview wallet connections", () => {
     expect(TON_MANIFEST_URL).toBe(
-      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app/tonconnect-manifest.json",
+      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7-dev.lovable.app/api/public/tonconnect-manifest.json",
     );
     expect(PUBLISHED_APP_ORIGIN).toBe(
       "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app",
@@ -18,12 +18,12 @@ describe("wallet manifest", () => {
       configurable: true,
       value: {
         ...original,
-        host: "ston-currency-compass.lovable.app",
+        host: "project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app",
         origin: "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app",
       },
     });
     expect(tonManifestUrl()).toBe(
-      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app/tonconnect-manifest.json",
+      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app/api/public/tonconnect-manifest.json",
     );
     Object.defineProperty(window, "location", { configurable: true, value: original });
   });

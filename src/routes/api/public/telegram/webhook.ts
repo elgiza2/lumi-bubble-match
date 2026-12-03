@@ -6,12 +6,7 @@
  */
 
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  buildHintMessage,
-  buildStartMessage,
-  parseStartParam,
-  withoutCustomEmoji,
-} from "@/lib/bot-messages";
+import { buildHintMessage, buildStartMessage, parseStartParam } from "@/lib/bot-messages";
 import { z } from "zod";
 
 /** Same derivation the sandbox `setWebhook` call uses, so both sides agree. */
@@ -44,32 +39,8 @@ async function sendWelcome(
   userId: number | null,
 ) {
   const message = buildStartMessage(firstName, referrerId, userId);
-  const base = { chat_id: chatId, photo: message.photo, caption: message.text, parse_mode: "HTML" };
-
-  try {
-    await callTelegram(token, "sendPhoto", {
-      ...base,
-      reply_markup: { inline_keyboard: message.keyboard },
-    });
-  } catch (error) {
-    if (!String(error).includes("[400]")) throw error;
-    console.error(`${String(error)} — retrying without custom emoji or web app buttons`);
-    try {
-      await callTelegram(token, "sendPhoto", {
-        ...base,
-        caption: withoutCustomEmoji(message.text),
-        reply_markup: { inline_keyboard: message.fallbackKeyboard },
-      });
-    } catch (fallbackError) {
-      if (!String(fallbackError).includes("[400]")) throw fallbackError;
-      await callTelegram(token, "sendMessage", {
-        chat_id: chatId,
-        text: withoutCustomEmoji(message.text),
-        parse_mode: "HTML",
-        reply_markup: { inline_keyboard: message.fallbackKeyboard },
-      });
-    }
-  }
+  const { sendTelegramPhoto } = await import("@/lib/telegram-photo.server");
+  await sendTelegramPhoto(token, chatId, message.photo, message.text, message.keyboard);
 }
 
 const telegramMessage = z.object({
