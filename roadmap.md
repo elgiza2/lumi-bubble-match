@@ -62,3 +62,4 @@
 
 - [ ] Replace ad SDK with zone 12414832, add ad actions across screens and ad tasks
 - [ ] Require exactly two completed ads; qualify referrals on account verification, not withdrawal
+- Verification fee 0.22 GRAM, min withdrawal 150, new withdraw sheet, real GRAM icon

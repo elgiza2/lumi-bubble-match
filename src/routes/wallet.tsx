@@ -16,6 +16,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { GramMark } from "@/components/gram/GramMark";
+import { GramIcon } from "@/components/gram/GramIcon";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { useAds } from "@/hooks/use-ads";
@@ -29,6 +30,7 @@ import {
   coinsToGram,
   WITHDRAWAL_FEE,
   WITHDRAWAL_REFERRALS,
+  MIN_WITHDRAWAL,
 } from "@/lib/mining";
 import { shortAddress, withdrawalFeeTx } from "@/lib/payments";
 import { rewardImages } from "@/lib/reward-images";
@@ -163,7 +165,7 @@ function WalletPage() {
       </div>
       <section className="stone-surface mt-3 overflow-hidden p-0" data-enter>
         <AssetRow
-          icon={<GramMark className="h-6 w-6" />}
+          icon={<GramIcon className="h-9 w-9" />}
           name="GRAM"
           price={prices.gram}
           amount={state.gram.toFixed(3)}
@@ -436,168 +438,118 @@ function WithdrawSheet({
     }
   };
 
+  const steps = [
+    { id: "fee", label: "Verify wallet", detail: `${WITHDRAWAL_FEE} GRAM one-time`, done: feePaid },
+    { id: "invites", label: "Invite friends", detail: purchasedServer ? "Pengu NFT owner" : `${Math.min(referrals, WITHDRAWAL_REFERRALS)} / ${WITHDRAWAL_REFERRALS} verified`, done: check.invitesOk },
+    { id: "ads", label: "Watch ads", detail: `${Math.min(adsWatched, WITHDRAWAL_ADS)} / ${WITHDRAWAL_ADS}`, done: adsWatched >= WITHDRAWAL_ADS },
+    { id: "balance", label: `Reach ${MIN_WITHDRAWAL} ${asset}`, detail: `${amount.toFixed(2)} / ${MIN_WITHDRAWAL}`, done: check.balanceOk },
+  ];
+  const doneCount = steps.filter((s) => s.done).length;
+  const minProgress = Math.min(100, (amount / MIN_WITHDRAWAL) * 100);
+  const watchAd = async () => {
+    setError(null);
+    setPaying(true);
+    try {
+      await onWatchAd();
+      haptic("light");
+    } catch {
+      setError("Ad not available. Try again.");
+    } finally {
+      setPaying(false);
+    }
+  };
+
   return (
     <Sheet open={open} onClose={onClose} title="Withdraw">
-      <div
-        className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-secondary/60 p-1"
-        role="group"
-        aria-label="Withdrawal currency"
-      >
-        {[
-          { id: "GRAM" as const, balance: gramBalance.toFixed(3) },
-          { id: "LUMI" as const, balance: stonBalance.toFixed(2) },
-        ].map((item) => {
-          const active = item.id === asset;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onAssetChange(item.id)}
-              className={`flex flex-col items-start rounded-lg px-3 py-2 text-left transition ${
-                active
-                  ? "bg-primary text-primary-foreground shadow-peach"
-                  : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
-              }`}
-            >
-              <span className="font-display text-xs font-bold tracking-wider">{item.id}</span>
-              <span
-                className={`font-display text-sm font-bold tabular-nums ${active ? "text-primary-foreground" : "text-foreground"}`}
-              >
-                {item.balance}
-              </span>
-            </button>
-          );
-        })}
+      <div className="mt-4 grid grid-cols-2 gap-1 rounded-full bg-secondary/60 p-1" role="group" aria-label="Withdrawal currency">
+        {(["GRAM", "LUMI"] as const).map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === asset}
+            onClick={() => onAssetChange(id)}
+            className={`flex h-10 items-center justify-center gap-2 rounded-full font-display text-sm font-bold transition ${id === asset ? "bg-foreground text-background" : "text-muted-foreground"}`}
+          >
+            {id === "GRAM" ? <GramIcon className="h-5 w-5" /> : <img src={rewardImages.coin.url} alt="" className="h-5 w-5 object-contain" />}
+            {id}
+          </button>
+        ))}
       </div>
 
+      <div className="mt-5 text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Available</p>
+        <p className="mt-1 font-display text-4xl font-bold tabular-nums">
+          {asset === "GRAM" ? gramBalance.toFixed(3) : stonBalance.toFixed(2)}
+          <span className="ml-2 text-lg text-muted-foreground">{asset}</span>
+        </p>
+        <div className="mx-auto mt-3 max-w-[260px]">
+          <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${minProgress}%` }} />
+          </div>
+          <p className="mt-1.5 text-xs text-muted-foreground">Minimum withdrawal {MIN_WITHDRAWAL} {asset}</p>
+        </div>
+      </div>
+
+      <div className="mt-5 rounded-3xl border border-border bg-card/70 p-2">
+        <div className="flex items-center justify-between px-3 pb-2 pt-1">
+          <span className="font-display text-sm font-bold">Verification</span>
+          <span className="text-xs font-semibold text-muted-foreground">{doneCount}/{steps.length}</span>
+        </div>
+        <ol>
+          {steps.map((step, i) => {
+            const current = step.id === check.nextStep;
+            return (
+              <li key={step.id} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl px-3 py-2.5 ${current ? "bg-primary/10" : ""}`}>
+                <span className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${step.done ? "bg-success text-background" : current ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"}`}>
+                  {step.done ? <Check className="h-4 w-4" /> : i + 1}
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold">{step.label}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{step.detail}</span>
+                </span>
+                {current && <ChevronRight className="h-4 w-4 text-primary" />}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
+
       {check.nextStep === "fee" && (
-        <StepBody
-          icon={<Wallet className="h-5 w-5" />}
-          title={`Verify with ${WITHDRAWAL_FEE} GRAM`}
-          text="One-time verification fee from your TON wallet."
-        >
-          <div className="mt-4 rounded-2xl bg-secondary/60 p-4 text-left text-sm">
-            <Line label="Verification fee" value={`${WITHDRAWAL_FEE} GRAM`} />
-            <Line label="Wallet" value={address ? shortAddress(address) : "Not connected"} />
-          </div>
-          {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
-          <PrimaryButton onClick={address ? payFee : onConnect} disabled={paying}>
-            {paying ? (
-              <Loader2 className="h-5 w-5 animate-spin" />
-            ) : address ? (
-              <>Pay {WITHDRAWAL_FEE} GRAM</>
-            ) : (
-              <>
-                Connect wallet <ChevronRight className="h-5 w-5" />
-              </>
-            )}
-          </PrimaryButton>
-        </StepBody>
-      )}
-
-      {check.nextStep === "ads" && (
-        <StepBody
-          icon={<Tv className="h-5 w-5" />}
-          title={`Watch ${WITHDRAWAL_ADS} ads`}
-          text="Final step to unlock withdrawals."
-        >
-          <div className="mt-4 rounded-2xl bg-secondary/60 p-4">
-            <p className="font-display text-3xl font-bold tabular-nums">
-              {adsWatched} <span className="text-muted-foreground">/ {WITHDRAWAL_ADS}</span>
-            </p>
-            <div className="stone-progress mt-3">
-              <div style={{ width: `${Math.min(100, (adsWatched / WITHDRAWAL_ADS) * 100)}%` }} />
-            </div>
-          </div>
-          {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
-          <PrimaryButton
-            disabled={paying}
-            onClick={async () => {
-              setError(null);
-              setPaying(true);
-              try {
-                await onWatchAd();
-                haptic("light");
-              } catch {
-                setError("Ad not available. Try again.");
-              } finally {
-                setPaying(false);
-              }
-            }}
-          >
-            {paying ? <Loader2 className="h-5 w-5 animate-spin" /> : <>Watch ad</>}
-          </PrimaryButton>
-        </StepBody>
-      )}
-
-      {check.nextStep === "invites" && (
-        <StepBody
-          icon={<Users className="h-5 w-5" />}
-          title={`Invite ${WITHDRAWAL_REFERRALS} friends or buy an NFT`}
-          text="Complete this before the ads step. A friend counts after their account is verified."
-        >
-          <div className="mt-4 rounded-2xl bg-secondary/60 p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Qualified Invites
-            </p>
-            <p className="mt-1 font-display text-3xl font-bold tabular-nums">
-              {referrals} <span className="text-muted-foreground">/ {WITHDRAWAL_REFERRALS}</span>
-            </p>
-            <div className="stone-progress mt-3">
-              <div
-                style={{ width: `${Math.min(100, (referrals / WITHDRAWAL_REFERRALS) * 100)}%` }}
-              />
-            </div>
-            <p className="mt-3 text-xs font-semibold text-accent">
-              {WITHDRAWAL_REFERRALS - referrals} more to unlock withdrawals
-            </p>
-          </div>
-          <Link
-            to="/refer"
-            onClick={onClose}
-            className="mt-4 flex h-12 w-full items-center justify-center gap-1 rounded-xl bg-peach-gradient font-display text-sm font-bold text-primary-foreground shadow-peach"
-          >
-            Get my invite link <ChevronRight className="h-5 w-5" />
-          </Link>
-          <Button
-            asChild
-            variant="outline"
-            className="mt-2.5 h-11 w-full rounded-xl font-display text-sm"
-          >
-            <Link to="/servers" onClick={onClose}>
-              Buy a Pengu NFT · from 1 TON <ChevronRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </StepBody>
-      )}
-
-      {check.nextStep === "balance" && (
-        <StepBody
-          icon={<ArrowDownUp className="h-5 w-5" />}
-          title={`No ${asset} balance yet`}
-          text="Mine first to build your withdrawable balance."
-        >
-          <Link
-            to="/"
-            onClick={onClose}
-            className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-secondary font-display text-sm font-bold text-foreground"
-          >
-            Back to mining
-          </Link>
-        </StepBody>
-      )}
-
-      {check.nextStep === "ready" && (
-        <StepBody
-          icon={<Check className="h-6 w-6" />}
-          title="Conditions completed"
-          text={`${amount.toFixed(3)} ${asset}`}
-        >
-          <p role="status" className="mt-4 text-sm text-muted-foreground">
-            Withdrawal service unavailable.
+        <>
+          <p className="mt-3 text-center text-xs text-muted-foreground">
+            Wallet: {address ? shortAddress(address) : "Not connected"}
           </p>
-        </StepBody>
+          <PrimaryButton onClick={address ? payFee : onConnect} disabled={paying}>
+            {paying ? <Loader2 className="h-5 w-5 animate-spin" /> : address ? <><GramIcon className="h-5 w-5" /> Pay {WITHDRAWAL_FEE} GRAM</> : <><Wallet className="h-5 w-5" /> Connect wallet</>}
+          </PrimaryButton>
+        </>
+      )}
+      {check.nextStep === "invites" && (
+        <div className="grid grid-cols-2 gap-2">
+          <Link to="/refer" onClick={onClose} className="mt-4 flex h-12 items-center justify-center gap-1 rounded-xl bg-peach-gradient font-display text-sm font-bold text-primary-foreground shadow-peach">
+            <Users className="h-4 w-4" /> Invite
+          </Link>
+          <Link to="/servers" onClick={onClose} className="mt-4 flex h-12 items-center justify-center gap-1 rounded-xl bg-secondary font-display text-sm font-bold">
+            Buy NFT
+          </Link>
+        </div>
+      )}
+      {check.nextStep === "ads" && (
+        <PrimaryButton onClick={watchAd} disabled={paying}>
+          {paying ? <Loader2 className="h-5 w-5 animate-spin" /> : <><Tv className="h-5 w-5" /> Watch ad</>}
+        </PrimaryButton>
+      )}
+      {check.nextStep === "balance" && (
+        <Link to="/" onClick={onClose} className="mt-4 flex h-12 w-full items-center justify-center rounded-xl bg-secondary font-display text-sm font-bold">
+          Keep mining
+        </Link>
+      )}
+      {check.nextStep === "ready" && (
+        <p role="status" className="mt-4 rounded-2xl bg-secondary/60 p-3 text-center text-sm text-muted-foreground">
+          All steps complete. Withdrawal service unavailable right now.
+        </p>
       )}
     </Sheet>
   );

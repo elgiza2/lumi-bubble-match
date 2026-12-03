@@ -25,13 +25,15 @@ import {
 } from "./mining";
 import { PAYMENT_ADDRESS, serverPurchaseTx } from "./payments";
 
-const ready = { balance: 1, feePaid: true, referrals: 3, adsWatched: 2 };
+const ready = { balance: 150, feePaid: true, referrals: 3, adsWatched: 2 };
 
 describe("withdrawal rules", () => {
   it("uses LUMI as the coin symbol and retains withdrawal rules", () => {
     expect(COIN_SYMBOL).toBe("LUMI");
-    expect(MIN_WITHDRAWAL).toBe(0);
-    expect(WITHDRAWAL_FEE).toBe(0.3);
+    expect(MIN_WITHDRAWAL).toBe(150);
+    expect(checkWithdrawal({ ...ready, balance: 149.99 }).nextStep).toBe("balance");
+    expect(checkWithdrawal({ ...ready, balance: 150 }).allowed).toBe(true);
+    expect(WITHDRAWAL_FEE).toBe(0.22);
     expect(WITHDRAWAL_REFERRALS).toBe(3);
   });
 
@@ -41,17 +43,17 @@ describe("withdrawal rules", () => {
 
   it("asks for 3 invites after the fee is paid", () => {
     expect(
-      checkWithdrawal({ balance: 1, feePaid: true, referrals: 2, adsWatched: 0 }).nextStep,
+      checkWithdrawal({ balance: 150, feePaid: true, referrals: 2, adsWatched: 0 }).nextStep,
     ).toBe("invites");
     expect(
-      checkWithdrawal({ balance: 1, feePaid: true, referrals: 2, adsWatched: 0 }).allowed,
+      checkWithdrawal({ balance: 150, feePaid: true, referrals: 2, adsWatched: 0 }).allowed,
     ).toBe(false);
   });
 
   it("accepts a purchased server instead of referrals", () => {
     expect(
       checkWithdrawal({
-        balance: 0.01,
+        balance: 150,
         feePaid: true,
         referrals: 0,
         adsWatched: 2,
@@ -60,7 +62,7 @@ describe("withdrawal rules", () => {
     ).toBe(true);
     expect(
       checkWithdrawal({
-        balance: 0.01,
+        balance: 150,
         feePaid: true,
         referrals: 0,
         adsWatched: 0,
@@ -69,7 +71,7 @@ describe("withdrawal rules", () => {
     ).toBe("ads");
     expect(
       checkWithdrawal({
-        balance: 0.01,
+        balance: 150,
         feePaid: true,
         referrals: 0,
         adsWatched: 2,
@@ -80,13 +82,13 @@ describe("withdrawal rules", () => {
 
   it("a purchased server does not replace the 0.3 GRAM fee", () => {
     expect(
-      checkWithdrawal({ balance: 1, feePaid: false, referrals: 0, purchasedServer: true }).nextStep,
+      checkWithdrawal({ balance: 150, feePaid: false, referrals: 0, purchasedServer: true }).nextStep,
     ).toBe("fee");
   });
 
-  it.each(["LUMI", "GRAM"])("allows any positive %s amount after conditions", () => {
-    expect(checkWithdrawal({ ...ready, balance: 0.000000001 }).allowed).toBe(true);
-    expect(checkWithdrawal({ ...ready, balance: 0.99 }).allowed).toBe(true);
+  it.each(["LUMI", "GRAM"])("requires at least 150 %s after conditions", () => {
+    expect(checkWithdrawal({ ...ready, balance: 149 }).allowed).toBe(false);
+    expect(checkWithdrawal({ ...ready, balance: 150 }).allowed).toBe(true);
     expect(checkWithdrawal({ ...ready, balance: 0 }).allowed).toBe(false);
     expect(checkWithdrawal({ ...ready, balance: Number.NaN }).allowed).toBe(false);
   });
