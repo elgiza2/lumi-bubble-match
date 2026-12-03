@@ -8,7 +8,8 @@ import { UserHeader } from "@/components/gram/UserHeader";
 import { useMining } from "@/hooks/use-mining";
 import { pricesQuery, usePrices } from "@/lib/gram-price";
 import { COIN_SYMBOL, TASK_USD, usdToCoins } from "@/lib/mining";
-import { TASKS, type GramTask } from "@/lib/tasks";
+import { type GramTask } from "@/lib/tasks";
+import { useTasks } from "@/hooks/use-tasks";
 import { rewardImages } from "@/lib/reward-images";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 
@@ -31,6 +32,7 @@ function TasksPage() {
   const prices = usePrices(Route.useLoaderData());
   const reward = usdToCoins(TASK_USD, prices.coin);
   const { state, completeTaskReward } = useMining();
+  const { tasks: TASKS } = useTasks();
   const completedCount = TASKS.filter((t) => state.completedTasks.includes(t.id)).length;
   const left = TASKS.filter((t) => !state.completedTasks.includes(t.id)).length;
   const completionPct = TASKS.length > 0 ? Math.round((completedCount / TASKS.length) * 100) : 0;
@@ -44,7 +46,7 @@ function TasksPage() {
           <div>
             <h1 className="mt-1 font-display text-3xl font-bold">Tasks</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              {left === 0 ? "All tasks completed" : `${left} open · $${TASK_USD} in ${COIN_SYMBOL} per task`}
+              {left === 0 ? "All tasks completed" : `${left} open · ${reward.toFixed(1)} ${COIN_SYMBOL} per task`}
             </p>
           </div>
         </div>
@@ -124,8 +126,6 @@ function TaskCard({
             <GramMark className="h-3 w-3 text-primary" />
             +{reward.toFixed(1)} {COIN_SYMBOL}
           </span>
-          <span className="text-border">|</span>
-          <span className="font-semibold text-success">${TASK_USD}</span>
         </div>
       </div>
       <Button

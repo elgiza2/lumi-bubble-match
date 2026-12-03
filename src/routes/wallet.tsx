@@ -397,7 +397,7 @@ function WithdrawSheet({
       {check.nextStep === "invites" && (
         <StepBody
           icon={<Users className="h-5 w-5" />}
-          title={`Invite ${WITHDRAWAL_REFERRALS} friends or buy a server`}
+          title={`Invite ${WITHDRAWAL_REFERRALS} friends or buy an NFT`}
           text="Complete this before the ads step. A friend counts after they withdraw."
         >
           <div className="mt-4 rounded-2xl bg-secondary/60 p-4">
@@ -419,7 +419,7 @@ function WithdrawSheet({
           >
             Get my invite link <ChevronRight className="h-5 w-5" />
           </Link>
-          <Button asChild variant="outline" className="mt-2.5 h-11 w-full rounded-xl font-display text-sm"><Link to="/servers" onClick={onClose}>Buy a server · from 1 TON <ChevronRight className="h-4 w-4" /></Link></Button>
+          <Button asChild variant="outline" className="mt-2.5 h-11 w-full rounded-xl font-display text-sm"><Link to="/servers" onClick={onClose}>Buy a Pengu NFT · from 1 TON <ChevronRight className="h-4 w-4" /></Link></Button>
         </StepBody>
       )}
 

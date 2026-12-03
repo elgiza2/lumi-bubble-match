@@ -3,6 +3,7 @@ import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { addTile, canMove, move, newBoard, type Board, type Dir } from "@/lib/game2048";
 import { haptic } from "@/lib/telegram";
+import { gameRewardFor } from "@/lib/mining";
 
 const tone = (v: number) => {
   if (!v) return "bg-white/[0.04]";
@@ -11,7 +12,7 @@ const tone = (v: number) => {
 };
 
 /** Classic 2048: swipe or use arrow keys to merge tiles. */
-export function Game2048() {
+export function Game2048({ onFinish }: { onFinish?: (score: number) => void }) {
   const [board, setBoard] = useState<Board>(() => Array(16).fill(0));
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
@@ -44,7 +45,12 @@ export function Game2048() {
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
 
-  const restart = () => { setBoard(newBoard()); setScore(0); };
+  const paid = useRef(false);
+  useEffect(() => {
+    if (over && !paid.current) { paid.current = true; onFinish?.(score); }
+  }, [over, score, onFinish]);
+
+  const restart = () => { paid.current = false; setBoard(newBoard()); setScore(0); };
 
   return (
     <section className="stone-surface p-5" data-enter>
@@ -77,6 +83,7 @@ export function Game2048() {
           <div className="absolute inset-0 grid place-items-center rounded-[1.4rem] bg-black/60 backdrop-blur-sm">
             <div className="text-center">
               <p className="text-2xl font-bold">Game over</p>
+              {score > 0 && <p className="mt-1 text-sm font-semibold text-success">+{gameRewardFor("g2048", score)} LUMI</p>}
               <Button className="mt-3 rounded-full bg-white px-6 text-black hover:bg-white/90" onClick={restart}>Play again</Button>
             </div>
           </div>

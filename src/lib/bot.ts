@@ -1,13 +1,15 @@
-export const BOT_USERNAME = "Noveaibot";
+export const BOT_USERNAME = "Limiappbot";
 export const BOT_URL = `https://t.me/${BOT_USERNAME}`;
-export const COMMUNITY_URL = "https://t.me/stonerno";
+export const COMMUNITY_URL = "https://t.me/lumaeio";
+/** Telegram chat that receives the daily post. */
+export const COMMUNITY_CHAT = "@lumaeio";
 
-/**
- * Public address of this build's Mini App. Telegram opens it from the bot's
- * /start message, and BotFather's Main Mini App should point here too.
- */
+/** Link every bot button uses to open the Mini App inside Telegram. */
+export const APP_LINK = `https://t.me/${BOT_USERNAME}?startapp`;
+
+/** Public address of the Mini App; image URLs in bot messages resolve against it. */
 export const MINI_APP_URL = "https://ston-currency-compass.lovable.app";
 
 /** Opens the bot chat with the inviter's referral code for /start. */
 export const inviteLink = (userId: number | null) =>
-  `${BOT_URL}?start=${userId != null ? `r${userId}` : "ston"}`;
+  `${BOT_URL}?start=${userId != null ? `r${userId}` : "lumi"}`;

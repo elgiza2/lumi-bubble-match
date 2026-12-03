@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { haptic } from "@/lib/telegram";
+import { gameRewardFor } from "@/lib/mining";
 
 const W = 360, H = 480, GAP = 150, PIPE_W = 56, GRAVITY = 0.42, FLAP = -7.2, SPEED = 2.4;
 
 /** Flappy-style flight: tap to fly through the glass gates. */
-export function LumiFlight() {
+export function LumiFlight({ onFinish }: { onFinish?: (score: number) => void }) {
+  const finish = useRef(onFinish);
+  finish.current = onFinish;
   const canvas = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<"idle" | "play" | "over">("idle");
   const [score, setScore] = useState(0);
@@ -41,7 +44,7 @@ export function LumiFlight() {
           if (hitX && (g.y - 14 < p.top || g.y + 14 > p.top + GAP)) g.y = H + 99;
         }
         if (g.y > H - 14 || g.y < 0) {
-          setStatus("over"); haptic("heavy");
+          setStatus("over"); haptic("heavy"); finish.current?.(g.score);
           setBest((b) => { if (g.score > b) { localStorage.setItem("lumi-flight-best", String(g.score)); return g.score; } return b; });
         }
       }
@@ -87,6 +90,7 @@ export function LumiFlight() {
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
             <div className="text-center">
               {status === "over" && <p className="mb-2 text-2xl font-bold">Score {score}</p>}
+              {status === "over" && score > 0 && <p className="mb-3 text-sm font-semibold text-success">+{gameRewardFor("flight", score)} LUMI</p>}
               <Button className="pointer-events-auto rounded-full bg-white px-6 text-black hover:bg-white/90" onClick={flap}>
                 {status === "over" ? "Fly again" : "Tap to fly"}
               </Button>

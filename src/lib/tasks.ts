@@ -10,8 +10,8 @@ export const TASKS: GramTask[] = [
   {
     id: "join-community",
     title: "Join LUMI community",
-    handle: "@stonerno",
-    url: "https://t.me/stonerno",
+    handle: "@lumaeio",
+    url: "https://t.me/lumaeio",
     kind: "channel",
   },
   {

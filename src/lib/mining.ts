@@ -49,15 +49,21 @@ export const accountAgeRewardUsd = (years: number): number => {
   const clamped = Math.max(1, Math.min(12, Math.floor(Number.isFinite(years) ? years : DEFAULT_ACCOUNT_YEARS)));
   return MIN_WELCOME_USD + clamped * 6;
 };
-export const SERVER_COUNT = 90;
-export const SERVER_START_TON = 1;
 export const SERVER_REWARD_PER_TON = 0.5;
-export const SERVERS = Array.from({ length: SERVER_COUNT }, (_, index) => ({
+const NFTS: readonly [string, string, number][] = [
+  ["Royal Pengu", "Common", 1], ["Cool Pengu", "Common", 3], ["DJ Pengu", "Uncommon", 5],
+  ["Astro Pengu", "Uncommon", 8], ["Blossom Pengu", "Rare", 12], ["Pirate Pengu", "Rare", 18],
+  ["Wizard Pengu", "Epic", 25], ["Cyber Pengu", "Epic", 35], ["Prism Pengu", "Legendary", 50],
+];
+export const SERVER_COUNT = NFTS.length;
+/** The 9 Pengu NFTs. Ids keep the old `server-N` form so earlier purchases still count. */
+export const SERVERS = NFTS.map(([name, rarity, priceTon], index) => ({
   id: `server-${index + 1}`,
-  name: `LUMI Rig ${String(index + 1).padStart(2, "0")}`,
-  priceTon: SERVER_START_TON + index,
-  imageIndex: index % 9,
-  sessionReward: (SERVER_START_TON + index) * SERVER_REWARD_PER_TON,
+  name,
+  rarity,
+  priceTon,
+  imageIndex: index,
+  sessionReward: priceTon * SERVER_REWARD_PER_TON,
 }));
 export interface ServerPurchase { serverId: string; submittedAt: number; boc: string }
 
@@ -75,6 +81,8 @@ export interface MiningState {
   accountYears: number | null;
   welcomeUsd: number | null;
   feePaid: boolean;
+  gamesEarnedToday: number;
+  gamesDay: string;
   serverPurchases: ServerPurchase[]; // Local wallet submissions, NOT chain-verified payout entitlements.
 }
 
@@ -92,6 +100,8 @@ export const initialMiningState = (now = Date.now()): MiningState => ({
   accountYears: null,
   welcomeUsd: null,
   feePaid: false,
+  gamesEarnedToday: 0,
+  gamesDay: dayKey(now),
   serverPurchases: [],
 });
 
@@ -214,6 +224,19 @@ export const checkWithdrawal = (input: {
         ? "balance"
         : "ready";
   return { balanceOk, feePaid: input.feePaid, invitesOk, nextStep, allowed: nextStep === "ready" };
+};
+
+// Mini games pay LUMI from their final score, up to a daily cap.
+export const GAME_DAILY_CAP = 5;
+export const GAME_RATES = { flight: 0.05, g2048: 0.001 } as const;
+export type GameId = keyof typeof GAME_RATES;
+export const gameRewardFor = (game: GameId, score: number) =>
+  Number.isFinite(score) && score > 0 ? Math.floor(score * GAME_RATES[game] * 1e4) / 1e4 : 0;
+export const creditGameScore = (state: MiningState, game: GameId, score: number, now = Date.now()): MiningState => {
+  const earned = state.gamesDay === dayKey(now) ? state.gamesEarnedToday : 0;
+  const reward = Math.min(gameRewardFor(game, score), Math.max(0, GAME_DAILY_CAP - earned));
+  if (reward <= 0) return state;
+  return { ...state, coins: round(state.coins + reward), gamesEarnedToday: round(earned + reward), gamesDay: dayKey(now) };
 };
 
 const round = (n: number) => Math.round(n * 1e9) / 1e9;

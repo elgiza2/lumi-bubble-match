@@ -3,16 +3,11 @@
  * Kept as pure data so the wording can be tested without a Telegram call.
  */
 
-import { BOT_URL, COMMUNITY_URL, MINI_APP_URL, inviteLink } from "./bot";
+import { APP_LINK, COMMUNITY_URL, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
-import welcomeAsset from "@/assets/lumi/welcome.jpg.asset.json";
-import rewardsAsset from "@/assets/lumi/welcome.jpg.asset.json";
-import {
-  COIN_SYMBOL,
-  REFERRAL_USD,
-  TASK_USD,
-  WELCOME_USD,
-} from "./mining";
+import welcomeAsset from "@/assets/nft/penguin-welcome.jpg.asset.json";
+import { serverImages } from "./server-images";
+import { COIN_SYMBOL } from "./mining";
 
 export type BotButton = ({ text: string; web_app: { url: string } } | { text: string; url: string }) & {
   style?: "primary" | "success" | "danger";
@@ -20,7 +15,6 @@ export type BotButton = ({ text: string; web_app: { url: string } } | { text: st
 };
 export type BotKeyboard = BotButton[][];
 
-export const welcomePhotoUrl = new URL(welcomeAsset.url, MINI_APP_URL).href;
 export const withoutCustomEmoji = (text: string) => text.replace(/<tg-emoji emoji-id="\d+">(.*?)<\/tg-emoji>/g, "$1");
 export const withoutButtonEmoji = (keyboard: BotKeyboard): BotKeyboard =>
   keyboard.map((row) => row.map(({ icon_custom_emoji_id: _icon, ...button }) => button));
@@ -31,6 +25,8 @@ export interface StartMessage {
   keyboard: BotKeyboard;
   /** Same keyboard, but the app opens as a plain link if the Mini App button is refused. */
   fallbackKeyboard: BotKeyboard;
+  /** Today's post image. */
+  photo: string;
 }
 
 /** `/start r123` → 123, `/start` or an unknown payload → null. */
@@ -42,54 +38,41 @@ export const parseStartParam = (text: string): number | null => {
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export const buildStartMessage = (firstName: string, referrerId: number | null, userId: number | null = null): StartMessage => {
-  const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
+/** One post per weekday; the same post goes to the community and opens /start. */
+export const dailyPosts = [
+  { image: welcomeAsset.url, title: "Good morning, Pengu!", body: `A new day to mine ${COIN_SYMBOL}. Start your 2-hour session and keep your streak going.` },
+  { image: serverImages[0]?.url ?? welcomeAsset.url, title: "Royal Pengu is waiting", body: `Collect Pengu NFTs to boost every mining session.` },
+  { image: serverImages[2]?.url ?? welcomeAsset.url, title: "Game time", body: `Play Lumi Flight and 2048 and earn ${COIN_SYMBOL} from every score.` },
+  { image: serverImages[3]?.url ?? welcomeAsset.url, title: "To the moon, Pengu", body: `New tasks are live. Finish them today for extra ${COIN_SYMBOL}.` },
+  { image: serverImages[4]?.url ?? welcomeAsset.url, title: "Bring a friend", body: `Invite friends and grow your ${COIN_SYMBOL} balance together.` },
+  { image: serverImages[6]?.url ?? welcomeAsset.url, title: "A little magic", body: `Claim your mining session and swap ${COIN_SYMBOL} in your wallet.` },
+  { image: serverImages[8]?.url ?? welcomeAsset.url, title: "Weekend shine", body: `Rare Prism Pengu is in the collection. Open the app and take a look.` },
+];
 
-  const lines = [
-    `Welcome to LUMI Miner${name}!`,
-    "",
-    `Your $${WELCOME_USD} welcome gift in ${COIN_SYMBOL} is credited automatically when you open the app.`,
-    "",
-    `Mine ${COIN_SYMBOL} · one session runs 2 hours`,
-    `Complete tasks · $${TASK_USD} each`,
-    `Invite friends · $${REFERRAL_USD} each`,
-    `Withdraw ${COIN_SYMBOL} or GRAM anytime`,
-  ];
-
-  if (referrerId != null) {
-    lines.push("", `You joined through a friend's invite — they earn $${REFERRAL_USD} after your first confirmed withdrawal.`);
-  }
-
-  lines.push("", "Tap Open the app and start mining.");
-
+export const postForDay = (date: Date) => {
+  const post = dailyPosts[date.getUTCDay() % dailyPosts.length] ?? dailyPosts[0]!;
   return {
-    text: `<b>${lines.join("\n")}</b>`,
-    keyboard: [
-      [{ text: "Open the app", style: "success", web_app: { url: MINI_APP_URL } }],
-      [{ text: "Join the community", style: "primary", url: COMMUNITY_URL }],
-      [{ text: "Invite friends", style: "primary", url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
-    ],
-    fallbackKeyboard: [
-      [{ text: "Open the app", style: "success", url: MINI_APP_URL }],
-      [{ text: "Join the community", style: "primary", url: COMMUNITY_URL }],
-      [{ text: "Invite friends", style: "primary", url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
-    ],
+    photo: new URL(post.image, MINI_APP_URL).href,
+    caption: `<b>${post.title}</b>\n\n${post.body}`,
+    keyboard: [[{ text: "Open the app", url: APP_LINK }]] as BotKeyboard,
   };
+};
+
+export const buildStartMessage = (firstName: string, referrerId: number | null, userId: number | null = null, date = new Date()): StartMessage => {
+  const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
+  const post = postForDay(date);
+  const lines = [`<b>Welcome to Lumi${name}!</b>`, "", post.caption];
+  if (referrerId != null) lines.push("", "You joined through a friend's invite.");
+  const keyboard: BotKeyboard = [
+    [{ text: "Open the app", style: "success", url: APP_LINK }],
+    [{ text: "Join the community", style: "primary", url: COMMUNITY_URL }],
+    [{ text: "Invite friends", style: "primary", url: `https://t.me/share/url?url=${encodeURIComponent(inviteLink(userId))}` }],
+  ];
+  return { text: lines.join("\n"), photo: post.photo, keyboard, fallbackKeyboard: keyboard };
 };
 
 /** Shown when someone writes anything other than /start. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
-  text: `Send <b>/start</b> to open LUMI Miner, or tap the button below.`,
-  keyboard: [[{ text: "Open the app", style: "success", web_app: { url: MINI_APP_URL } }]],
+  text: `Send <b>/start</b> to open Lumi, or tap the button below.`,
+  keyboard: [[{ text: "Open the app", style: "success", url: APP_LINK }]],
 });
-
-export const channelPosts = [
-  {
-    photo: new URL(welcomeAsset.url, MINI_APP_URL).href,
-    caption: `<b>💎 Welcome to LUMI!\n\nYour $${WELCOME_USD} welcome gift in LUMI is added automatically when you open the app.\n\nMining and rewards are credited in LUMI at live STON.fi prices.\n\nOpen the bot: ${BOT_URL}\nCommunity: ${COMMUNITY_URL}\n\nIn-app rewards only for now; on-chain withdrawals are not enabled yet.</b>`,
-  },
-  {
-    photo: new URL(rewardsAsset.url, MINI_APP_URL).href,
-    caption: `<b>🚀 Grow your LUMI balance\n\n✔️ Complete a task: $${TASK_USD} in LUMI\n🤝 Invite a friend: $${REFERRAL_USD} in LUMI\n\nCommunity task: ${COMMUNITY_URL}\n\nOpen the bot to get your personal invite link.\n${BOT_URL}\n\nRewards use live prices. Task verification and on-chain payouts are not enabled yet.</b>`,
-  },
-];

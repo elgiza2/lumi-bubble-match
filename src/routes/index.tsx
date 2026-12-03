@@ -1,20 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Gift, Sparkles, Users, Wallet, Zap } from "lucide-react";
-import { AccountAgeSplash } from "@/components/gram/AccountAgeSplash";
+import { ArrowUpRight, Gift, Users, Wallet, Zap } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { GramCoin } from "@/components/gram/GramCoin";
 import { UserHeader } from "@/components/gram/UserHeader";
 import { Button } from "@/components/ui/button";
 import { useMining } from "@/hooks/use-mining";
 import { formatUsd, GRAM_SWAP_URL, pricesQuery, usePrices } from "@/lib/gram-price";
-import { accountAgeRewardUsd, COIN_SYMBOL, dailyMiningCap, DEFAULT_ACCOUNT_YEARS, nextSessionReward, REFERRAL_USD, SESSION_MS, sessionProgress, TASK_USD } from "@/lib/mining";
+import { COIN_SYMBOL, dailyMiningCap, nextSessionReward, REFERRAL_USD, SESSION_MS, sessionProgress, TASK_USD } from "@/lib/mining";
 import { rewardImages } from "@/lib/reward-images";
 import { haptic } from "@/lib/telegram";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "LUMI — Your mining overview" },
-    { name: "description", content: "Your LUMI mining overview. Collect your welcome gift, mine LUMI, explore servers and manage your TON wallet." },
+    { name: "description", content: "Your LUMI mining overview. Mine LUMI, collect Pengu NFTs and manage your TON wallet." },
     { property: "og:title", content: "LUMI — Your mining overview" },
     { property: "og:description", content: "Mine LUMI, collect rewards and manage your wallet at live market prices." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
@@ -25,7 +24,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const prices = usePrices(Route.useLoaderData());
-  const { state, now, ready, start, claim, dismissWelcomeIntro } = useMining();
+  const { state, now, start, claim } = useMining();
   const progress = sessionProgress(state, now);
   const mining = state.sessionStartedAt != null;
   const done = mining && progress >= 1;
@@ -37,19 +36,9 @@ function HomePage() {
   const dailyCap = dailyMiningCap(state);
   const ringRatio = Math.min(1, Math.max(0, mining ? progress : minedToday / dailyCap));
   const ringCircumference = 2 * Math.PI * 84;
-  const accountYears = state.accountYears ?? DEFAULT_ACCOUNT_YEARS;
-  const welcomeUsd = state.welcomeUsd ?? accountAgeRewardUsd(accountYears);
   const onMainButton = () => { haptic("medium"); if (done) claim(); else if (!mining) start(); };
 
   return <AppScreen home>
-    {ready && !state.welcomeIntroSeen && (
-      <AccountAgeSplash
-        years={accountYears}
-        rewardUsd={welcomeUsd}
-        coinUsd={prices.coin}
-        onContinue={dismissWelcomeIntro}
-      />
-    )}
     <UserHeader balance={state.coins} />
     <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
       <div className="stone-home-console p-5 sm:p-7" data-enter>
@@ -119,29 +108,12 @@ function HomePage() {
           </div>
           <div>
             <p className="font-display text-lg font-bold tabular-nums text-primary">{state.serverPurchases.length.toString().padStart(2, "0")}</p>
-            <p className="text-[11px] text-muted-foreground">Rigs</p>
+            <p className="text-[11px] text-muted-foreground">NFTs</p>
           </div>
         </div>
       </div>
 
       <div className="flex flex-col gap-4">
-        <article className="stone-surface game-banner flex items-center gap-4 p-4 sm:p-5" data-enter>
-          <img src={rewardImages.gift.url} alt="" className="h-14 w-14 shrink-0 object-contain" />
-          <div className="min-w-0 flex-1">
-            <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
-              <Sparkles className="h-3 w-3" /> {accountYears}y Telegram Bonus
-            </p>
-            <h2 className="mt-0.5 font-display text-lg font-bold">${welcomeUsd} in {COIN_SYMBOL}</h2>
-            {!state.welcomeClaimed ? (
-              <p className="mt-0.5 text-xs text-muted-foreground">Crediting at live price…</p>
-            ) : (
-              <Link to="/wallet" className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline">
-                View in wallet <ArrowUpRight className="h-3 w-3" />
-              </Link>
-            )}
-          </div>
-        </article>
-
         <div className="grid grid-cols-2 gap-3" data-enter>
           <Link to="/wallet" className="stone-surface flex flex-col justify-between gap-3 p-4 transition hover:border-primary/45">
             <div className="flex items-center justify-between">

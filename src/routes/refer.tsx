@@ -9,7 +9,7 @@ import { useMining } from "@/hooks/use-mining";
 import { useReferrals } from "@/hooks/use-referrals";
 import { BOT_URL, inviteLink } from "@/lib/bot";
 import { pricesQuery, usePrices } from "@/lib/gram-price";
-import { COIN_SYMBOL, REFERRAL_USD, usdToCoins, WELCOME_USD } from "@/lib/mining";
+import { COIN_SYMBOL, REFERRAL_USD, usdToCoins } from "@/lib/mining";
 import { rewardImages } from "@/lib/reward-images";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 
@@ -51,7 +51,7 @@ function ReferPage() {
   const share = () => {
     if (!link) return;
     haptic("medium");
-    const text = `Mine ${COIN_SYMBOL} with me and cash out in GRAM. You get a free $${WELCOME_USD} welcome gift.`;
+    const text = `Mine ${COIN_SYMBOL} with me and cash out in GRAM.`;
     openTelegramLink(
       `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`,
     );
