@@ -91,7 +91,7 @@ function ServersPage() {
     <Dialog open={selected != null && !modalOpen} onOpenChange={(open) => { if (!open && !busy) setSelectedId(null); }}>
       <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto" onInteractOutside={(event) => { if (busy) event.preventDefault(); }}>
         <DialogTitle className="font-display">{submitted ? "Transaction submitted" : selected?.name}</DialogTitle>
-        <DialogDescription>{submitted ? "Saved on this device. Blockchain confirmation and real payouts are not available yet." : "{selected ? `${selected.rarity} Pengu NFT · approve the purchase in your TON wallet.` : ""}"}</DialogDescription>
+        <DialogDescription>{submitted ? "Saved on this device. Blockchain confirmation and real payouts are not available yet." : `${selected?.rarity ?? ""} Pengu NFT · approve the purchase in your TON wallet.`}</DialogDescription>
         {selected && <>
           <img src={serverImages[selected.imageIndex]?.url} alt={selected.name} className="mx-auto aspect-square w-48 rounded-2xl object-cover" />
           <dl className="space-y-2.5 rounded-2xl bg-secondary/60 p-4 text-sm">

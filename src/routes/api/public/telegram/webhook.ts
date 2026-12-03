@@ -6,7 +6,7 @@
  */
 
 import { createFileRoute } from "@tanstack/react-router";
-import { buildHintMessage, buildStartMessage, channelPosts, parseStartParam, welcomePhotoUrl, withoutCustomEmoji } from "@/lib/bot-messages";
+import { buildHintMessage, buildStartMessage, parseStartParam, withoutCustomEmoji } from "@/lib/bot-messages";
 import { z } from "zod";
 
 const TELEGRAM_API = "https://api.telegram.org";
@@ -40,7 +40,7 @@ async function callTelegram(token: string, method: string, payload: Record<strin
 
 async function sendWelcome(token: string, chatId: number, firstName: string, referrerId: number | null, userId: number | null) {
   const message = buildStartMessage(firstName, referrerId, userId);
-  const base = { chat_id: chatId, photo: welcomePhotoUrl, caption: message.text, parse_mode: "HTML" };
+  const base = { chat_id: chatId, photo: message.photo, caption: message.text, parse_mode: "HTML" };
 
   try {
     await callTelegram(token, "sendPhoto", { ...base, reply_markup: { inline_keyboard: message.keyboard } });
@@ -125,12 +125,6 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         if (/^\/(start|help)\b/i.test(text)) {
           try {
             await sendWelcome(token, chatId, firstName, parseStartParam(text), message?.from?.id ?? null);
-            // Public channel drafts are only sent to the recipient requested by the owner.
-            if (message?.chat.type === "private" && message.from?.username?.toLowerCase() === "torekr") {
-              for (const post of channelPosts) {
-                await callTelegram(token, "sendPhoto", { chat_id: chatId, ...post, parse_mode: "HTML" });
-              }
-            }
           } catch (error) {
             console.error(String(error));
             return Response.json({ ok: true, delivered: false });
