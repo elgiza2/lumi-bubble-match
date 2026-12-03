@@ -115,7 +115,7 @@ function WalletPage() {
             {address ? "TON" : "OFF"}
           </span>
         </p>
-        <div className="mx-auto mt-8 grid max-w-sm grid-cols-4 gap-2">
+        <div className="mx-auto mt-8 grid max-w-sm grid-cols-3 gap-2">
           <Action
             label="Withdraw"
             onClick={() => {
@@ -124,15 +124,6 @@ function WalletPage() {
             }}
           >
             <ArrowUpRight className="h-6 w-6" />
-          </Action>
-          <Action
-            label="Receive"
-            onClick={() => {
-              haptic("light");
-              if (!address) void tonConnectUI.openModal();
-            }}
-          >
-            <ArrowDownUp className="h-6 w-6 rotate-90" />
           </Action>
           <Action
             label="Swap"
@@ -489,15 +480,7 @@ function WithdrawSheet({
         if (!step) return null;
         return (
           <div className="mt-5 rounded-3xl border border-border bg-card/70 p-4 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Step {index + 1} of {steps.length}
-            </p>
-            <div className="mx-auto mt-3 flex max-w-[180px] gap-1.5">
-              {steps.map((s, i) => (
-                <span key={s.id} className={`h-1.5 flex-1 rounded-full ${i < index ? "bg-success" : i === index ? "bg-primary" : "bg-secondary"}`} />
-              ))}
-            </div>
-            <p className="mt-4 font-display text-lg font-bold">{step.label}</p>
+            <p className="font-display text-lg font-bold">{step.label}</p>
             <p className="mt-1 text-sm text-muted-foreground">{step.detail}</p>
           </div>
         );
