@@ -35,3 +35,5 @@
 - [x] Rename app to Lumi and coin to LUMI, set new payout address
 - [x] Full iOS-style clean redesign with animated background
 - [x] Add two clean mini games
+- [x] Replace all reward, server and bot welcome images with Lumi glass artwork
+- [ ] Telegram bot key for this project — waiting on the user to enter it
